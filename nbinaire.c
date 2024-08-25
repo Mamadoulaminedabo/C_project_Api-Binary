@@ -1,7 +1,6 @@
 #include <stdio.h>
-#include <stdlib.h>
 
-int main(void) {
+int main(int argc, char* argv[]) {
   printf("À compléter");
   return 0;
 }

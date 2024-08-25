@@ -1,7 +1,7 @@
 
 bats=bats/bats-core/bin/bats
 CC=gcc
-
+OPTIONS= -std=c99 -DNDEBUG -Wall
 
 # Build
 # -----
@@ -9,16 +9,16 @@ CC=gcc
 build : nbinaire mystery geonames motzkin
 
 nbinaire: nbinaire.c
-	$(CC) -o $@ $<
+	$(CC) $(OPTIONS) -o $@ $<
 
 mystery: mystery.c
-	$(CC) -o $@ $<
+	$(CC) $(OPTIONS) -o $@ $<
 
 geonames: geonames.c
-	$(CC) -o $@ $<
+	$(CC) $(OPTIONS) -o $@ $<
 
 motzkin: motzkin.c
-	$(CC) -o $@ $<
+	$(CC) $(OPTIONS) -o $@ $<
 
 # Test
 # ----
