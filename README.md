@@ -1,93 +1,151 @@
-# a24-inf3135-tp1
+# Travail pratique 1
+
+Ce document décrit le travail pratique 1 du cours [INF3135 Construction et
+maintenance de logiciels](https://etudier.uqam.ca/cours?sigle=INF3135) au
+trimestre d'automne 2024. Le cours est enseigné par Gnagnely Serge Dogny, enseignant au [département
+d'informatique](http://info.uqam.ca/), à l'[Université du Québec à
+Montréal](https://uqam.ca/).
 
 
+## Description du travail
 
-## Getting started
+Vous devez répondre aux quatre questions contenues dans le fichier
+[`questions.md`](./questions.md), en vous assurant de respecter tous les
+critères d'évaluation. Vos solutions seront divisées en deux composantes:
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+* Vous devez fournir un programme C pour chaque question. Si le programme ne compile pas pour une question donnée, la note de 0 sera
+  attribuée à cette question.
+* Vous devez également expliquer chacune de vos quatre réponses, en modifiant
+  le fichier [`solution.md`](./solution.md). Vous devez notamment y expliquer
+  comment compiler et exécuter votre programme, préciser si votre programme a
+  des limites ou est incomplet et fournir quelques exemples d'exécution. La
+  qualité des réponses dans le fichier `solution.md` sera évaluée autant que
+  les programmes C, il est donc important de soigner la rédaction et le format,
+  ainsi que la qualité du français.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Travail à faire
 
-## Add your files
+Afin de compléter ce travail pratique, vous devez suivre les étapes suivantes:
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+1. Créez un clone (*fork*) du [dépôt du
+   projet](https://gitlab.info.uqam.ca/inf3135-sdo/a24-inf3135-tp1). 
+2. Votre dépôt devra se nommer **exactement** `a24-inf3135-tp1` et l'URL devra être **exactement**
+`https://gitlab.info.uqam.ca/utilisateur/a24-inf3135-tp1`, où
+`utilisateur` doit être remplacé par votre code MS de l'UQAM ou par votre nom
+d'utilisateur. 
+3. La visibilité de votre projet devra être **privé** pour éviter le plagiat.
+4. Donnez accès à votre dépôt aux utilisateurs `@correcteurs` et `dogny_g` en mode `Maintainer`.
+5. Familiarisez-vous avec le contenu du dépôt, en étudiant chacun des fichiers.
+6. Commencez votre développement en versionnant fréquemment l'évolution de votre projet avec Git. La qualité de votre versionnement sera évaluée, il est donc important de bien décomposer votre travail en petites étapes, illustrées par des *commits* atomiques et ayant un message cohérent et d'utiliser des branches de fonctionnalités. Autrement dit, vous ne devez pas développer directement sur la branche principale (`Master`|`Main`) 
+7. Complétez le fichier `solution.md` en respectant le format Markdown et en tenant compte des instructions données dans chaque question.
+8. Complétez les programmes [`nbinaire.c`](./nbinaire.c), [`mystery.c`](./mystery.c), [`geonames.c`](./geonames.c) et [`motzkin.c`](./motzkin.c) 
+9. Vous devez également installer les sous-modules Git permettant d'utiliser Bats.
+Pour cela, il suffit d'entrer la commande
 
+```sh
+$ git submodule update --init
 ```
-cd existing_repo
-git remote add origin https://gitlab.info.uqam.ca/inf3135-sdo/a24-inf3135-tp1.git
-git branch -M master
-git push -uf origin master
-```
 
-## Integrate with your tools
+### Makefile
 
-- [ ] [Set up project integrations](https://gitlab.info.uqam.ca/inf3135-sdo/a24-inf3135-tp1/-/settings/integrations)
+Un fichier Makefile est disponible dans le répertoire courant. Vous devez le modifer pour faciliter la
+compilation de chacun des 4 programmes. Assurez-vous que la commande  `make` produit les 4 exécutables.
 
-## Collaborate with your team
+En particulier : 
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+- La commande `make test` exécute respectivement les tests Bats sur les exécutables `nbinaire`, `mystery` et`geonames`. 
+- Vous devez y ajouter une cible nommé `html` de sorte que la commande `make html` transforme les fichiers `README.md` et `questions.md` en une documentation
+  HTML à l'aide du logiciel [Pandoc](https://pandoc.org/) en utilisant le style
+  CSS fourni dans le fichier [`misc/github-pandoc.css`](misc/github-pandoc.css)
 
-## Test and Deploy
+ 
 
-Use the built-in continuous integration in GitLab.
+### Fichier `solution.md`
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+Vous devez compléter le fichier `solution.md` livré dans le dépôt en suivant
+les instructions. Assurez-vous de préciser les éléments suivants:
 
-***
+- Comment compiler le programme;
+- Comment l'exécuter;
+- Quels sont les formats d'entrées et de sorties;
+- Quels sont les cas d'erreur gérés.
+- Quelques exemples d'utilisation de votre programme.
 
-# Editing this README
+Vous devez utiliser la syntaxe Markdown pour écrire une documentation claire et
+lisible. Avant la remise, assurez-vous que le rendu de votre document sur
+GitLab est celui auquel vous vous attendez.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+Évitez d'abuser du gras, de l'italique et du HTML brut dans le fichier
+`README.md`. Exploitez au maximum les listes à puces et formatez les noms de
+fichier et le code à l'aide des apostrophes inversés. Finalement, soignez la
+qualité de votre français, qui sera prise en considération dans le fichier
+`README.md`.
 
-## Suggestions for a good README
+### Git
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+Il est important de suivre l'évolution de votre projet à l'aide de Git. Vous
+devez cloner (à l'aide du bouton *fork*) le sujet du travail pratique et
+ajouter vos modifications à l'aide de *commits*. En particulier, il est
+possible que nous apportions des corrections ultérieures à l'énoncé que vous
+pourrez récupérer facilement si nous avons un historique **commun**.
 
-## Name
-Choose a self-explaining name for your project.
+Les messages de *commit* doivent suivre la convention de Chris Beams décrite
+sur la page [How to write a Git commit
+message](https://chris.beams.io/posts/git-commit/). Ils doivent donc avoir un
+format très spécifique et refléter réellement les changements qui ont été
+apportés.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+Vous devez adaopter une approche de développement par branche. Autrement dit, ne travaillez pas directement sur votre branche principale. Tout ajout sur la branche principale doit faire l'objet d'une demande de fusion (_merge request_)
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+Finalement, n'oubliez pas d'inclure un fichier `.gitignore` en fonction de
+votre environnement de développement: il est important de ne pas versionner de
+fichiers inutiles (les fichiers binaires, les fichiers de configuration de
+votre IDE, etc.). Évitez les fichiers `.gitignore` génériques qu'on peut
+trouver un peu partout sur Internet. Ne mettez que les motifs qui vous
+dérangent dans votre développement.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Pénalités
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+Attention! Les critères suivants doivent obligatoirement être respectés, à
+défaut de quoi **une pénalité de 50%** sera
+appliquée à votre travail :
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+* Le nom de votre dépôt GitLab est exactement `a24-inf3135-tp1`
+* L'URL de votre dépôt GitLab est exactement (remplacer `utilisateur` par votre
+  nom identifiant GitLab)
+  `https://gitlab.info.uqam.ca/utilisateur/a24-inf3135-tp1`
+* Les utilisateurs `@correcteurs` et `dogny_g` ont accès au projet en mode
+  *Maintainer*
+* Votre dépôt GitLab est un *fork* de [ce
+  dépôt](https://gitlab.info.uqam.ca/inf3135-sdo/a24-inf3135-tp2)
+* Votre dépôt GitLab est **privé**
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+Un aide-mémoire est présent dans le fichier `solution.md` pour que vous
+puissiez vérifier ces points avant la remise.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+## Exigences du code source
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+* L'indentation doit être de 3 espaces. Aucune tabulation n'est permise dans l'indentation.
+* Votre code doit être découpé en fonctions d'une longueur acceptable. Pas de fonctions de plus de 10 lignes.
+* Chaque fonction doit être documentée avec un commentaire expliquant l'objectif de la fonction, les paramètres et la valeur de retour (si applicable). Le nom de la fonction doit être significatif.
+* N'utilisez pas de variables globales (sauf errno).
+* Les erreurs systèmes doivent être gérées correctement.
+* Les identifiants de fonctions et variables doivent être en snake_case.
+* Une attention particulière doit être apportée à la lisibilité du code source.
+* Vous devrez utiliser bats comme cadres de test pour tester votre logiciel. La qualité et la pertinence des cas de tests seront évaluées.
+* Vous devez adopter une approche de développement par branche et initier des merge request pour toutes vos fusions dans la branche principale
+* Vous devez ajouter une intégration continue (GitLab-CI) de votre projet.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## Barème
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+- Question 1 : 10 points
+- Question 2 : 15 points
+- Question 3 : 30 points
+- Question 4 : 30 points
+- Intégration Continue : 10 points
+- Makefile : 5 points
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+## Remise
 
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Le travail est automatiquement remis à la date de remise prévue. Vous n'avez rien de plus à faire. Assurez-vous d’avoir votre travail disponible sur votre branche `master|main` (qui sera considérée pour la correction) et d'ajouter les utilisateurs `@correcteurs` et
+`dogny_g` en mode *Maintainer*. Tous les commits après le **6 octobre 2024 à 23:59** ne seront pas considérés pour la correction.
