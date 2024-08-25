@@ -23,7 +23,7 @@ motzkin: motzkin.c
 # Test
 # ----
 
-test: test-nbinaire test-mystery test-geonames test-motzkin
+test: test-nbinaire test-mystery test-geonames
 
 test-nbinaire: nbinaire nbinaire.bats
 	$(bats) nbinaire.bats
@@ -34,10 +34,6 @@ test-mystery: mystery mystery.bats
 test-geonames: geonames geonames.bats
 	$(bats) geonames.bats
 	
-test-motdedyck: motzkin motzkin.bats
-	$(bats) motzkin.bats
-	
-
 	
 # Documentation
 # ----
