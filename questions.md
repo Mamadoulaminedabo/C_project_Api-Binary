@@ -107,7 +107,7 @@ propre.
 d) (2 points) Les *commits* faits pour résoudre cette question sont atomiques,
 avec des messages soignés et représentatifs des modifications apportées.
 
-## Question 3: Geonames (30 points)
+## Question 3: Geonames (35 points)
 
 Le projet [GeoNames](http://www.geonames.org/) propose gratuitement des données géographiques sous la license [CreativeCommons](http://creativecommons.org/licenses/by/3.0/). Celles-ci peuvent être téléchargées en cliquant [ici](http://download.geonames.org/export/dump/). Elles sont utilisées dans de nombreuses applications et promeuvent par la même occasion la philosophie de [l'Open data](https://fr.wikipedia.org/wiki/Open_data), qui devient de plus en plus répandue.
 
@@ -239,8 +239,9 @@ a) (3 points) La documentation du fonctionnement du programme (comment le
 compiler, comment l'exécuter, avec des exemples d'utilisation) est claire et
 complète.
 
-b) (20 points) Le programme compile sans erreur et sans avertissement. Il a le
-comportement attendu sur des grilles carrées d'ordre entre 1 et 12.
+b) (25 points) Le programme compile sans erreur et sans avertissement. Il a le
+comportement attendu autant dans les cas d'utilisation correcte que lorsqu'il y
+a des erreurs.
 
 c) (5 points) Le style du programme est soigné. Le code est bien indenté et
 bien aéré, les identifiants sont bien choisis. La solution est bien divisée en
@@ -252,7 +253,7 @@ d) (2 points) Les *commits* faits pour résoudre cette question sont atomiques,
 avec des messages soignés et représentatifs des modifications apportées.
 
 
-## Question 4: Dessiner des chemins de Motzkin en SVG (30 points)
+## Question 4: Dessiner des chemins de Motzkin en SVG (35 points)
 
 En combinatoire, un *chemin de Motzkin* est un chemin de longueur `n` qu'on
 peut tracer sur une grille et qui respecte les contraintes suivantes:
@@ -349,7 +350,7 @@ a) (2 points) La documentation du fonctionnement du programme (comment le
 compiler, comment l'exécuter, avec des exemples d'utilisation) est claire et
 complète.
 
-b) (20 points) Le programme compile sans erreur et sans avertissement. Il a le
+b) (25 points) Le programme compile sans erreur et sans avertissement. Il a le
 comportement attendu autant dans les cas d'utilisation correcte que lorsqu'il y
 a des erreurs.
 

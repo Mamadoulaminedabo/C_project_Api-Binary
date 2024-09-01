@@ -130,19 +130,17 @@ puissiez vérifier ces points avant la remise.
 * Chaque fonction doit être documentée avec un commentaire expliquant l'objectif de la fonction, les paramètres et la valeur de retour (si applicable). Le nom de la fonction doit être significatif.
 * N'utilisez pas de variables globales (sauf errno).
 * Les erreurs systèmes doivent être gérées correctement.
-* Les identifiants de fonctions et variables doivent être en snake_case.
+* Les identifiants de fonctions et variables doivent être en camelCase.
 * Une attention particulière doit être apportée à la lisibilité du code source.
 * Vous devrez utiliser bats comme cadres de test pour tester votre logiciel. La qualité et la pertinence des cas de tests seront évaluées.
-* Vous devez adopter une approche de développement par branche et initier des merge request pour toutes vos fusions dans la branche principale
-* Vous devez ajouter une intégration continue (GitLab-CI) de votre projet.
+* Vous devez adopter une approche de développement par branche et initier des "merge request" pour toutes vos fusions dans la branche principale
 
 ## Barème
 
 - Question 1 : 10 points
 - Question 2 : 15 points
-- Question 3 : 30 points
-- Question 4 : 30 points
-- Intégration Continue : 10 points
+- Question 3 : 35 points
+- Question 4 : 35 points
 - Makefile : 5 points
 
 ## Remise
