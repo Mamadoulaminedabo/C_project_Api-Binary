@@ -36,13 +36,13 @@ Et en cas d'erreur:
 
 ```sh
 $ ./nbinaire; echo $?
-error: exactly one argument must be provided
+error: Exactly one argument must be provided
 1
 $ ./nbinaire ab; echo $?
-error: the argument must be an integer between 0 and 1000.
+error: The argument must be an integer between 0 and 1000.
 1
 $ ./nbinaire -1; echo $?
-error: the argument must be an integer between 0 and 1000.
+error: The argument must be an integer between 0 and 1000.
 1
 ```
 
