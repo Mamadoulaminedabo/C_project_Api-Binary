@@ -34,7 +34,6 @@ int main(int argc, char *argv[]) {
    }
 
    unsigned int entier = (unsigned int)valeur_entree;
-   printf("%d",entier);
    convertir_entier_en_binaire(entier);
    printf("\n");
    return EXIT_SUCCESS;
