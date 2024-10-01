@@ -37,7 +37,7 @@ void convertirEntier(unsigned int entier);
 int validerArguments(int argc, char *argv[]) {
    if (argc != 2) {
       fprintf(stderr, "error: Exactly one argument must be provided.\n");
-      return EXIT_FAILURE;
+      return -1;
    }
 
    char *finConversion;
@@ -46,12 +46,12 @@ int validerArguments(int argc, char *argv[]) {
 
    if (errno != 0 || *finConversion != '\0') {
       fprintf(stderr, "error: The argument must be an integer between 0 and 1000.\n");
-      return EXIT_FAILURE;
+      return -1;
    }
 
    if (valeurEntree < 0 || valeurEntree > 1000) {
       fprintf(stderr, "error: The argument must be an integer between 0 and 1000.\n");
-      return EXIT_FAILURE;
+      return -1;
    }
 
    return (int)valeurEntree;
@@ -82,7 +82,7 @@ void convertirEntier(unsigned int entier) {
 
 int main(int argc, char *argv[]) {
    int entier = validerArguments(argc, argv);
-   if (entier == EXIT_FAILURE) {
+   if (entier == -1) {
       return EXIT_FAILURE;
    }
 
