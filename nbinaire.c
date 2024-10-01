@@ -19,6 +19,7 @@
 #include <stdlib.h>
 #include <errno.h>
 
+#define EXIT_FUNCTION -1
 // Prototypes des fonctions
 int validerArguments(int argc, char *argv[]);
 void convertirEntier(unsigned int entier);
@@ -42,7 +43,7 @@ int validerArguments(int argc, char *argv[]) {
 
    char *finConversion;
    errno = 0;
-   long valeurEntree = strtol(argv[1], &finConversion, 10);
+   long valeurEntree= strtol(argv[1], &finConversion, 10);
 
    if (errno != 0 || *finConversion != '\0') {
       fprintf(stderr, "error: The argument must be an integer between 0 and 1000.\n");
@@ -83,10 +84,10 @@ void convertirEntier(unsigned int entier) {
 int main(int argc, char *argv[]) {
    int entier = validerArguments(argc, argv);
    if (entier == -1) {
-      return 1;
+      return EXIT_FAILURE;
    }
 
    convertirEntier((unsigned int) entier);
    printf("\n");
-   return EXIT_FAILURE;
+   return 0;
 }
