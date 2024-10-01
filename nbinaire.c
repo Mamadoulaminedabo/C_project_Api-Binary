@@ -12,13 +12,24 @@
  * affichée, et le programme se termine avec un code d'échec.
  *
  * Auteur : Mamadou Lamine Dabo
- * Date : 2024-04-27
+ * Date : 2024-01-10
  */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <errno.h>
 
-
+/**
+ * @brief Valide les arguments passés en ligne de commande.
+ *
+ * Cette fonction vérifie qu'un seul argument est fourni et qu'il est compris
+ * entre 0 et 1000. Si l'argument n'est pas valide, une erreur est affichée
+ * et le programme retourne EXIT_FAILURE.
+ *
+ * @param argc Le nombre d'arguments passés en ligne de commande.
+ * @param argv Le tableau contenant les arguments.
+ * @return Retourne l'entier lu en cas de succès, ou EXIT_FAILURE en cas d'erreur.
+ */
 int validerArguments(int argc, char *argv[]) {
    if (argc != 2) {
       fprintf(stderr, "Erreur : exactement un argument doit être fourni.\n");
@@ -43,38 +54,35 @@ int validerArguments(int argc, char *argv[]) {
 }
 
 /**
- * @brief Convertit un entier non signé en binaire et l'affiche.
+ * @brief Convertit un entier en binaire et affiche la valeur binaire.
  *
- * Cette fonction utilise la récursion pour diviser l'entier par 2 et afficher les
- * bits de sa représentation binaire, du bit de poids fort au bit de poids faible.
+ * Cette fonction utilise la récursion pour convertir l'entier en sa représentation
+ * binaire et afficher le résultat en binaire.
  *
- * @param entier_lu L'entier à convertir en binaire.
+ * @param entier L'entier à convertir en binaire.
  */
-void convertir_entier_en_binaire(unsigned int entier_lu) {
-   if (entier_lu > 1) {
-      convertir_entier_en_binaire(entier_lu / 2);  // Appel récursif avec la partie entière de la division par 2
+void convertirEntier(unsigned int entier) {
+   if (entier > 1) {
+      convertirEntier(entier / 2);
    }
-   printf("%d", entier_lu % 2);  // Affiche le bit de poids faible
+   printf("%d", entier % 2);
 }
 
 /**
  * @brief Point d'entrée du programme.
- *
- * Ce programme attend un argument de la ligne de commande représentant un entier
- * compris entre 0 et 1000. Il convertit cet entier en binaire et affiche le résultat.
- * Si l'argument est manquant ou invalide (hors de la plage [0, 1000] ou non numérique),
- * une erreur est signalée, et le programme retourne EXIT_FAILURE.
- *
+ * 
  * @param argc Nombre d'arguments passés en ligne de commande.
  * @param argv Tableau de chaînes de caractères contenant les arguments.
  * @return Retourne EXIT_SUCCESS (0) en cas de succès, EXIT_FAILURE (1) en cas d'erreur.
  */
+
 int main(int argc, char *argv[]) {
    int entier = validerArguments(argc, argv);
    if (entier == EXIT_FAILURE) {
       return EXIT_FAILURE;
    }
-   convertir_entier_en_binaire(entier);
+
+   convertirEntier((unsigned int) entier);
    printf("\n");
    return EXIT_SUCCESS;
 }
