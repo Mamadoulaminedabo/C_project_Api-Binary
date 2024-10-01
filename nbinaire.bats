@@ -1,6 +1,6 @@
 setup() {
-    load './bats/bats-support/load'
-    load './bats/bats-assert/load'
+    load 'bats/bats-support/load'
+    load 'bats/bats-assert/load'
 }
 
 # Normal usage
@@ -47,24 +47,24 @@ setup() {
 
 @test "./nbinaire with no argument" {
     run bash -c "./nbinaire"
-    assert_output 'error: Exactly one argument must be provided'
-    assert_failure 1
+    assert_output 'error: Exactly one argument must be provided.'
+    assert_failure
 }
 
 @test "./nbinaire a" {
     run bash -c "./nbinaire a"
-    assert_output 'error: The argument must be an integer between 0 and 1000'
-    assert_failure 1
+    assert_output 'error: The argument must be an integer between 0 and 1000.'
+    assert_failure
 }
 
 @test "./nbinaire -1" {
     run bash -c "./nbinaire -1"
-    assert_output 'error: The argument must be an integer between 0 and 1000'
-    assert_failure 1
+    assert_output 'error: The argument must be an integer between 0 and 1000.'
+    assert_failure
 }
 
 @test "./nbinaire 1001" {
     run bash -c "./nbinaire 1001"
-    assert_output 'error: The argument must be an integer between 0 and 1000'
-    assert_failure 1
+    assert_output 'error: The argument must be an integer between 0 and 1000.'
+    assert_failure
 }

@@ -83,10 +83,10 @@ void convertirEntier(unsigned int entier) {
 int main(int argc, char *argv[]) {
    int entier = validerArguments(argc, argv);
    if (entier == -1) {
-      return EXIT_FAILURE;
+      return 1;
    }
 
    convertirEntier((unsigned int) entier);
    printf("\n");
-   return EXIT_SUCCESS;
+   return EXIT_FAILURE;
 }
