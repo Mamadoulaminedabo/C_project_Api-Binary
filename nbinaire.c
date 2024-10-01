@@ -19,6 +19,10 @@
 #include <stdlib.h>
 #include <errno.h>
 
+// Prototypes des fonctions
+int validerArguments(int argc, char *argv[]);
+void convertirEntier(unsigned int entier);
+
 /**
  * @brief Valide les arguments passés en ligne de commande.
  *
