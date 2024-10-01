@@ -32,7 +32,7 @@
  */
 int validerArguments(int argc, char *argv[]) {
    if (argc != 2) {
-      fprintf(stderr, "Erreur : exactement un argument doit être fourni.\n");
+      fprintf(stderr, "error: Exactly one argument must be provided.\n");
       return EXIT_FAILURE;
    }
 
@@ -41,12 +41,12 @@ int validerArguments(int argc, char *argv[]) {
    long valeurEntree = strtol(argv[1], &finConversion, 10);
 
    if (errno != 0 || *finConversion != '\0') {
-      fprintf(stderr, "Erreur : l'argument doit être un entier compris entre 0 et 1000.\n");
+      fprintf(stderr, "error: The argument must be an integer between 0 and 1000.\n");
       return EXIT_FAILURE;
    }
 
    if (valeurEntree < 0 || valeurEntree > 1000) {
-      fprintf(stderr, "Erreur : l'argument doit être un entier compris entre 0 et 1000.\n");
+      fprintf(stderr, "error: The argument must be an integer between 0 and 1000.\n");
       return EXIT_FAILURE;
    }
 
