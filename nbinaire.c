@@ -2,6 +2,14 @@
 #include <stdlib.h>
 #include <errno.h>
 
+
+void convertir_entier_en_binaire(unsigned int entier_lu) {
+   if (entier_lu > 1) {
+      convertir_entier_en_binaire(entier_lu / 2);  // Appel récursif avec la partie entière de la division par 2
+   }
+   printf("%d", entier_lu % 2);  // Affiche le bit de poids faible
+}
+
 int main(int argc, char *argv[]) {
    // Vérification du nombre d'arguments
    if (argc != 2) {
@@ -27,5 +35,7 @@ int main(int argc, char *argv[]) {
 
    unsigned int entier = (unsigned int)valeur_entree;
    printf("%d",entier);
+   convertir_entier_en_binaire(entier);
+   printf("\n");
    return EXIT_SUCCESS;
 }
