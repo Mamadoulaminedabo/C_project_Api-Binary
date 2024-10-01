@@ -18,6 +18,30 @@
 #include <stdlib.h>
 #include <errno.h>
 
+
+int validerArguments(int argc, char *argv[]) {
+   if (argc != 2) {
+      fprintf(stderr, "Erreur : exactement un argument doit être fourni.\n");
+      return EXIT_FAILURE;
+   }
+
+   char *finConversion;
+   errno = 0;
+   long valeurEntree = strtol(argv[1], &finConversion, 10);
+
+   if (errno != 0 || *finConversion != '\0') {
+      fprintf(stderr, "Erreur : l'argument doit être un entier compris entre 0 et 1000.\n");
+      return EXIT_FAILURE;
+   }
+
+   if (valeurEntree < 0 || valeurEntree > 1000) {
+      fprintf(stderr, "Erreur : l'argument doit être un entier compris entre 0 et 1000.\n");
+      return EXIT_FAILURE;
+   }
+
+   return (int)valeurEntree;
+}
+
 /**
  * @brief Convertit un entier non signé en binaire et l'affiche.
  *
@@ -46,29 +70,10 @@ void convertir_entier_en_binaire(unsigned int entier_lu) {
  * @return Retourne EXIT_SUCCESS (0) en cas de succès, EXIT_FAILURE (1) en cas d'erreur.
  */
 int main(int argc, char *argv[]) {
-   // Vérification du nombre d'arguments
-   if (argc != 2) {
-      fprintf(stderr, "Erreur : exactement un argument doit être fourni.\n");
+   int entier = validerArguments(argc, argv);
+   if (entier == EXIT_FAILURE) {
       return EXIT_FAILURE;
    }
-
-   char *fin_conversion;
-   errno = 0;
-   long valeur_entree = strtol(argv[1], &fin_conversion, 10);
-
-   // Vérification des erreurs de conversion
-   if (errno != 0 || *fin_conversion != '\0') {
-      fprintf(stderr, "Erreur : l'argument doit être un entier compris entre 0 et 1000.\n");
-      return EXIT_FAILURE;
-   }
-
-   // Vérification de la plage de valeurs
-   if (valeur_entree < 0 || valeur_entree > 1000) {
-      fprintf(stderr, "Erreur : l'argument doit être un entier compris entre 0 et 1000.\n");
-      return EXIT_FAILURE;
-   }
-
-   unsigned int entier = (unsigned int)valeur_entree;
    convertir_entier_en_binaire(entier);
    printf("\n");
    return EXIT_SUCCESS;
