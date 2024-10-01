@@ -1,0 +1,29 @@
+# Ignorer tous les dossiers commençant par un point.
+.*/*
+
+# Ignorer tous les exécutables générés sans extensio.
+*.*
+
+# Ignorer tous les exécutables générés.
+*.out
+*.exe
+*.elf
+
+# Fichiers objets générés par la compilation
+*.o
+*.obj
+
+# Fichiers de dépendances générés
+*.d
+
+# Autres fichiers de compilation ou temporaires générés par gcc
+*.log
+*.tmp
+*.a
+*.so
+
+# Fichiers temporaires d'édition et de système
+*.swp
+*.swo
+*.bak
+*.DS_Store
