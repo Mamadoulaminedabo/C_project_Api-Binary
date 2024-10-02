@@ -1,3 +1,4 @@
+
 bats=bats/bats-core/bin/bats
 CC=gcc
 OPTIONS= -std=c99 -DNDEBUG -Wall
@@ -5,7 +6,7 @@ OPTIONS= -std=c99 -DNDEBUG -Wall
 # Build
 # -----
 
-build :	nbinaire mystery geonames motzkin
+build : nbinaire mystery geonames motzkin
 
 nbinaire: nbinaire.c
 	$(CC) $(OPTIONS) -o $@ $<
