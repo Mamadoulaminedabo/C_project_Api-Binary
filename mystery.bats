@@ -39,9 +39,17 @@ setup() {
     assert_output ''                        # Vérifie que la sortie est vide après suppression des espaces
 }
 
-@test "entrées multiples" {
+@test "entrées sur plusieurs lignes" {
     run bash -c "echo -e '   Ligne1   \n   Ligne2   ' | ./mystery"   # Entrée avec plusieurs lignes ayant des espaces
     assert_success
     assert_output 'Ligne1
 Ligne2'   # Vérifie que les espaces en début et fin de chaque ligne sont supprimés
 }
+
+@test "entrées sur plusieurs lignes sans espaces au debut et a la fin" {
+    run bash -c "echo -e 'Ligne1\nLigne2' | ./mystery"   # Entrée avec plusieurs lignes ayant des espaces
+    assert_success
+    assert_output 'Ligne1
+Ligne2'   # Vérifie que les espaces en début et fin de chaque ligne sont supprimés
+}
+
