@@ -43,5 +43,5 @@ setup() {
     run bash -c "echo -e '   Ligne1   \n   Ligne2   ' | ./mystery"   # Entrée avec plusieurs lignes ayant des espaces
     assert_success
     assert_output 'Ligne1
-    Ligne2'   # Vérifie que les espaces en début et fin de chaque ligne sont supprimés
+Ligne2'   # Vérifie que les espaces en début et fin de chaque ligne sont supprimés
 }
