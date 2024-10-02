@@ -1,4 +1,3 @@
-
 bats=bats/bats-core/bin/bats
 CC=gcc
 OPTIONS= -std=c99 -DNDEBUG -Wall
