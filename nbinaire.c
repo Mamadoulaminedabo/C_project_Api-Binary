@@ -20,6 +20,7 @@
 #include <errno.h>
 
 #define EXIT_FUNCTION -1
+
 // Prototypes des fonctions
 int validerArguments(int argc, char *argv[]);
 void convertirEntier(unsigned int entier);
@@ -29,32 +30,26 @@ void convertirEntier(unsigned int entier);
  *
  * Cette fonction vérifie qu'un seul argument est fourni et qu'il est compris
  * entre 0 et 1000. Si l'argument n'est pas valide, une erreur est affichée
- * et le programme retourne EXIT_FAILURE.
+ * et le programme retourne EXIT_FUNCTION.
  *
  * @param argc Le nombre d'arguments passés en ligne de commande.
  * @param argv Le tableau contenant les arguments.
- * @return Retourne l'entier lu en cas de succès, ou EXIT_FAILURE en cas d'erreur.
+ * @return Retourne l'entier lu en cas de succès, ou EXIT_FUNCTION en cas d'erreur.
  */
 int validerArguments(int argc, char *argv[]) {
    if (argc != 2) {
-      fprintf(stderr, "error: Exactly one argument must be provided.\n");
-      return -1;
+      fprintf(stderr, "error: Exactly one argument must be provided\n");
+      return EXIT_FUNCTION;
    }
-
+   
    char *finConversion;
    errno = 0;
    long valeurEntree= strtol(argv[1], &finConversion, 10);
 
-   if (errno != 0 || *finConversion != '\0') {
-      fprintf(stderr, "error: The argument must be an integer between 0 and 1000.\n");
-      return -1;
+   if ( (valeurEntree < 0 || valeurEntree > 1000) || (errno != 0 || *finConversion != '\0') ) {
+      fprintf(stderr, "error: The argument must be an integer between 0 and 1000\n");
+      return EXIT_FUNCTION;
    }
-
-   if (valeurEntree < 0 || valeurEntree > 1000) {
-      fprintf(stderr, "error: The argument must be an integer between 0 and 1000.\n");
-      return -1;
-   }
-
    return (int)valeurEntree;
 }
 
@@ -83,7 +78,7 @@ void convertirEntier(unsigned int entier) {
 
 int main(int argc, char *argv[]) {
    int entier = validerArguments(argc, argv);
-   if (entier == -1) {
+   if (entier == EXIT_FUNCTION) {
       return EXIT_FAILURE;
    }
 
