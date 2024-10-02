@@ -1,10 +1,15 @@
-# Ignorer tous les dossiers commençant par un point.
-.*/*
+# Ignorer tous les dossiers cachés (ceux qui commencent par un point), sauf .git/
+.*
+!.gitignore
+!.env
 
-# Ignorer tous les exécutables générés sans extensio.
-*.*
+# Ignorer tous les exécutables générés sans extension (par exemple, compilés avec GCC)
+nbinaire
+mystery
+geonames
+motzkin
 
-# Ignorer tous les exécutables générés.
+# Ignorer tous les exécutables générés avec des extensions courantes
 *.out
 *.exe
 *.elf
@@ -26,5 +31,4 @@
 *.swp
 *.swo
 *.bak
-*.DS_Store
-
+.DS_Store
