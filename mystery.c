@@ -1,6 +1,7 @@
 #include <ctype.h>
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 
 void supprimerEspacesDebut(char **str) {
    while (isspace(**str)) {
