@@ -46,6 +46,6 @@ int main(void) {
       puts(buffer); // Afficher la chaîne traitée
    }
 
-   return EXIT_FAILURE;
+   return EXIT_SUCCESS;
 }
 
