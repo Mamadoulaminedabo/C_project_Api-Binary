@@ -36,9 +36,9 @@
  *            sera déplacé vers le premier caractère non-espace.
  */
 void supprimerEspacesDebut(char **str) {
-    while (isspace(**str)) {
-        (*str)++;
-    }
+   while (isspace(**str)) {
+      (*str)++;
+   }
 }
 
 /**
@@ -52,18 +52,18 @@ void supprimerEspacesDebut(char **str) {
  * @param str Un pointeur vers la chaîne de caractères à traiter.
  */
 void supprimerEspacesFin(char *str) {
-    if (str == NULL) return; // Vérifie si le pointeur est valide
+   if (str == NULL) return; // Vérifie si le pointeur est valide
 
-    size_t len = strlen(str);
-    if (len == 0) return; // Gère les chaînes vides
+   size_t len = strlen(str);
+   if (len == 0) return; // Gère les chaînes vides
 
-    char *fin = str + len - 1;
+   char *fin = str + len - 1;
 
-    // Déplace fin jusqu'à ce qu'il pointe sur un caractère non-espace
-    while (fin >= str && isspace(*fin)) {
-        fin--;
-    }
-    *(fin + 1) = '\0'; // Marque la fin de la chaîne sans espaces
+   // Déplace fin jusqu'à ce qu'il pointe sur un caractère non-espace
+   while (fin >= str && isspace(*fin)) {
+      fin--;
+   }
+   *(fin + 1) = '\0'; // Marque la fin de la chaîne sans espaces
 }
 
 /**
@@ -76,18 +76,18 @@ void supprimerEspacesFin(char *str) {
  * @param str Un pointeur vers la chaîne de caractères à traiter.
  */
 void nettoyerChaine(char *str) {
-    char *debut = str;
+   char *debut = str;
 
-    // Supprimer les espaces au début
-    supprimerEspacesDebut(&debut);
+   // Supprimer les espaces au début
+   supprimerEspacesDebut(&debut);
 
-    // Si la chaîne a été décalée, on la réajuste
-    if (debut != str) {
-        memmove(str, debut, strlen(debut) + 1); // Décale la chaîne à gauche
-    }
+   // Si la chaîne a été décalée, on la réajuste
+   if (debut != str) {
+      memmove(str, debut, strlen(debut) + 1); // Décale la chaîne à gauche
+   }
 
-    // Supprimer les espaces à la fin
-    supprimerEspacesFin(str);
+   // Supprimer les espaces à la fin
+   supprimerEspacesFin(str);
 }
 
 /**
@@ -96,13 +96,13 @@ void nettoyerChaine(char *str) {
  * @return Retourne EXIT_SUCCESS (0) en cas de succès.
  */
 int main(void) {
-    char buffer[4096];
+   char buffer[4096];
 
-    // Lire les chaînes ligne par ligne et les traiter
-    while (fgets(buffer, sizeof(buffer), stdin)) {
-        nettoyerChaine(buffer); // Supprimer les espaces
-        puts(buffer); // Afficher la chaîne traitée
-    }
+   // Lire les chaînes ligne par ligne et les traiter
+   while (fgets(buffer, sizeof(buffer), stdin)) {
+      nettoyerChaine(buffer); // Supprimer les espaces
+      puts(buffer); // Afficher la chaîne traitée
+   }
 
-    return EXIT_SUCCESS; // Indique un succès
+   return EXIT_SUCCESS; // Indique un succès
 }
