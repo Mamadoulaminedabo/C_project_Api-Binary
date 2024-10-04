@@ -19,6 +19,19 @@ If no argument is provided, the program prints this help and exits.\n\n\
 Program parameters :\n\n\
   NUMBER OF CITIES        Number of cities to print (1..5000)\n"
 
+// Définition des indices pour lirePays
+enum {
+   CHAMP_CODE_PAYS_PAYS = 0,
+   CHAMP_NOM_PAYS_PAYS = 4
+};
+
+// Définition des indices pour lireVilles
+enum {
+   CHAMP_NOM_VILLE = 2,
+   CHAMP_CODE_PAYS_VILLE = 8,
+   CHAMP_POPULATION = 14
+};
+
 struct Pays {
     char code[LONG_CODE_PAYS]; // Code du pays (2 lettres)
     char nom[LONG_NOM_PAYS];   // Nom du pays (ASCII)
