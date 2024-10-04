@@ -54,6 +54,67 @@ int lirePays(struct Pays *pays, int *nbPays);
 int lireVilles(struct Ville *villes, int *nbVilles, struct Pays *pays, int nbPays);
 void afficherVilles(struct Ville *villes, int nombreVillesAAfficher);
 
+int main(int argc, char *argv[]) {
+
+   int nombreVillesAAfficher; // Déclaration de la variable
+
+   if (validerNombreArguments(argc, argv, &nombreVillesAAfficher) != EXIT_SUCCESS) {
+      return EXIT_FAILURE;
+   }
+
+   // Lecture des pays
+   struct Pays pays[MAX_PAYS];
+   struct Ville villes[MAX_VILLES];
+   int nbPays = 0, nbVilles = 0;
+   if (chargerDonnees(pays, &nbPays, villes, &nbVilles) != EXIT_SUCCESS)
+      return EXIT_FAILURE;
+
+   // Tri des villes et ajustement du nombre à afficher
+   quicksort(villes, 0, nbVilles - 1);
+   if (nombreVillesAAfficher > nbVilles)
+      nombreVillesAAfficher = nbVilles;
+
+   // Affichage des villes
+   afficherVilles(villes, nombreVillesAAfficher);
+
+   return EXIT_SUCCESS;
+}
+
+int validerNombreArguments(int argc, char *argv[], int *nombreVillesAAfficher) {
+   if (argc != 2) {
+      fprintf(stderr, ERROR_MESSAGE, argv[0]);
+      return EXIT_FAILURE;
+   }
+   // Validation et conversion du nombre de villes à afficher
+   if (validerNombreVilles(argv[1], nombreVillesAAfficher) != EXIT_SUCCESS) {
+      return EXIT_FAILURE;
+   }
+   return EXIT_SUCCESS;
+}
+
+int validerNombreVilles(char *arg, int *nombreVilles) {
+   long valeurEntree = convertirEnEntier(arg);
+
+   if (valeurEntree < 1 || valeurEntree > 5000) {
+      printf("Nombre de villes invalide\n");
+      return EXIT_FAILURE;
+   }
+
+   *nombreVilles = (int)valeurEntree;
+   return EXIT_SUCCESS;
+}
+
+int chargerDonnees(struct Pays *pays, int *nbPays, struct Ville *villes, int *nbVilles) {
+   if (lirePays(pays, nbPays) != EXIT_SUCCESS) {
+      fprintf(stderr, "Erreur lors de la lecture des pays.\n");
+      return EXIT_FAILURE;
+   }
+   if (lireVilles(villes, nbVilles, pays, *nbPays) != EXIT_SUCCESS) {
+      fprintf(stderr, "Erreur lors de la lecture des villes.\n");
+      return EXIT_FAILURE;
+   }
+   return EXIT_SUCCESS;
+}
 
 
   // Ajout de la fonction convertirEnEntier
@@ -79,38 +140,6 @@ FILE* ouvrirFichier(const char *nomFichier, const char *mode) {
     return f;
 }
 
-int main(int argc, char *argv[]) {
-    if (argc != 2) {
-        fprintf(stderr, ERROR_MESSAGE, argv[0]);
-        return EXIT_FAILURE;
-    }
-
-    int nombreVillesAAfficher;
-    if (validerNombreVilles(argv[1], &nombreVillesAAfficher) != EXIT_SUCCESS) {
-        return EXIT_FAILURE;
-    }
-
-    struct Pays pays[MAX_PAYS];
-    struct Ville villes[MAX_VILLES];
-    int nbPays = 0, nbVilles = 0;
-    if (lirePays(pays, &nbPays) != EXIT_SUCCESS) {
-        fprintf(stderr, "Erreur lors de la lecture des pays.\n");
-        return EXIT_FAILURE;
-    }
-    if (lireVilles(villes, &nbVilles, pays, nbPays) != EXIT_SUCCESS) {
-        fprintf(stderr, "Erreur lors de la lecture des villes.\n");
-        return EXIT_FAILURE;
-    }
-
-    quicksort(villes, 0, nbVilles - 1);
-    if (nombreVillesAAfficher > nbVilles) {
-        nombreVillesAAfficher = nbVilles;
-    }
-
-    afficherVilles(villes, nombreVillesAAfficher);
-
-    return EXIT_SUCCESS;
-}
 
 int split_line(char *ligne, const char *delim, char *tokens[], int max_tokens) {
     int i = 0;
