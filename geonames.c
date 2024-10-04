@@ -1,5 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <errno.h>
+#include <string.h>
+
+
 #define ERROR_MESSAGE "Nombre d'arguments invalide\n\
 Usage: %s <NUMBER OF CITIES>\n\n\
 Display a table of the n most populous cities on stdout.\n\
@@ -8,10 +12,35 @@ If no argument is provided, the program prints this help and exits.\n\n\
 Program parameters :\n\n\
   NUMBER OF CITIES        Number of cities to print (1..5000)\n"
 
+
+
+  // Ajout de la fonction convertirEnEntier
+long convertirEnEntier(const char *str) {
+    char *endptr;
+    errno = 0;
+    long val = strtol(str, &endptr, 10);
+
+    if (errno != 0 || *endptr != '\0') {
+        printf("Type d'argument invalide\n");
+        exit(EXIT_FAILURE);
+    }
+
+    return val;
+}
+
+
 int main(int argc, char *argv[]) {
     if (argc != 2) {
         fprintf(stderr, ERROR_MESSAGE, argv[0]);
         return EXIT_FAILURE;
     }
+
+    long nombreVilles = convertirEnEntier(argv[1]);
+
+    if (nombreVilles < 1 || nombreVilles > 5000) {
+        printf("Nombre de villes invalide\n");
+        return EXIT_FAILURE;
+    }
+
     return EXIT_SUCCESS;
 }
