@@ -116,3 +116,36 @@ int lirePays(struct Pays *pays, int *nbPays) {
     fclose(fichierPays);
     return EXIT_SUCCESS;
 }
+
+int trouverPaysParCode(const struct Pays *pays, int nbPays, const char *codePays) {
+    for (int i = 0; i < nbPays; i++) {
+        if (strcmp(pays[i].code, codePays) == 0) {
+            return i;  // Pays trouvé, retourner l'indice
+        }
+    }
+    return -1;  // Pays non trouvé
+}
+
+int lireVilles(struct Ville *villes, int *nbVilles, struct Pays *pays, int nbPays) {
+    FILE *fichierVilles = ouvrirFichier("cities15000.txt", "r");
+    char ligne[4096];
+
+    while (fgets(ligne, sizeof(ligne), fichierVilles) != NULL && *nbVilles < MAX_VILLES) {
+        if (ligne[0] != '#' && ligne[0] != '\n') {
+            char *tokens[MAX_TOKENS];
+            int nbTokens = split_line(ligne, "\t", tokens, MAX_TOKENS);
+            if (nbTokens > 14) {
+                copierChaine(villes[*nbVilles].nom, tokens[2], LONG_NOM_VILLE);
+                char codePays[LONG_CODE_PAYS];
+                copierChaine(codePays, tokens[8], LONG_CODE_PAYS);
+                int paysIndex = trouverPaysParCode(pays, nbPays, codePays);
+                villes[*nbVilles].pays = (paysIndex != -1) ? pays[paysIndex] : PAYS_BIDON;
+                villes[*nbVilles].population = (unsigned int) strtoul(tokens[14], NULL, 10);
+                (*nbVilles)++;
+            }
+        }
+    }
+
+    fclose(fichierVilles);
+    return EXIT_SUCCESS;
+}
