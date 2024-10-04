@@ -12,6 +12,27 @@ If no argument is provided, the program prints this help and exits.\n\n\
 Program parameters :\n\n\
   NUMBER OF CITIES        Number of cities to print (1..5000)\n"
 
+#define LONG_NOM_PAYS 100
+#define LONG_CODE_PAYS 3
+#define LONG_NOM_VILLE 150
+#define MAX_VILLES 30000
+#define MAX_PAYS 350
+
+struct Pays {
+    char code[LONG_CODE_PAYS]; // Code du pays (2 lettres)
+    char nom[LONG_NOM_PAYS];   // Nom du pays (ASCII)
+};
+
+const struct Pays PAYS_BIDON = {"??", "??"};
+
+struct Ville {
+    char nom[LONG_NOM_VILLE]; // Nom de la ville (ASCII)
+    unsigned int population;  // Population de la ville
+    struct Pays pays;         // Pays de la ville
+};
+
+const struct Ville VILLE_BIDON = {"??", -1, {"??", "??"}};
+
 
 
   // Ajout de la fonction convertirEnEntier
