@@ -3,9 +3,14 @@
 #include <errno.h>
 #include <string.h>
 
-
-#define FORMAT_TITRE "%6s %-20s %-20.20s %12s\n"
-#define FORMAT_COLONNES "%6d %-20s %-20.20s %12u\n"
+#define LONG_NOM_PAYS 100
+#define LONG_CODE_PAYS 3 // accord
+#define LONG_NOM_VILLE 150
+#define MAX_VILLES 30000 // accord
+#define MAX_PAYS 350
+#define MAX_TOKENS 20
+#define FORMAT_TITRE "%6s   %-20.20s %-20.20s %12s\n"
+#define FORMAT_COLONNES "%6d   %-20.20s %-20.20s %12u\n"
 #define ERROR_MESSAGE "Nombre d'arguments invalide\n\
 Usage: %s <NUMBER OF CITIES>\n\n\
 Display a table of the n most populous cities on stdout.\n\
@@ -13,12 +18,6 @@ The number of cities must not exceed 5000.\n\n\
 If no argument is provided, the program prints this help and exits.\n\n\
 Program parameters :\n\n\
   NUMBER OF CITIES        Number of cities to print (1..5000)\n"
-
-#define LONG_NOM_PAYS 100
-#define LONG_CODE_PAYS 3
-#define LONG_NOM_VILLE 150
-#define MAX_VILLES 30000
-#define MAX_PAYS 350
 
 struct Pays {
     char code[LONG_CODE_PAYS]; // Code du pays (2 lettres)
