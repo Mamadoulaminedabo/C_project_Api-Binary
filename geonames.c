@@ -140,6 +140,37 @@ FILE* ouvrirFichier(const char *nomFichier, const char *mode) {
     return f;
 }
 
+int split_line(char *ligne, const char *delim, char *tokens[], int max_tokens) {
+   int i = 0;
+   char *ptr = ligne;
+
+   while (i < max_tokens - 1 && (tokens[i] = strsep(&ptr, delim)) != NULL) {
+      i++;
+   }
+   tokens[i] = NULL; // Terminer le tableau de tokens par NULL
+   return i;
+}
+
+int traiterLignePays(char *ligne, struct Pays *pays) {
+   char *tokens[MAX_TOKENS];
+   const int indicesRequis[] = {CHAMP_CODE_PAYS_PAYS, CHAMP_NOM_PAYS_PAYS};
+   const char *messagesErreur[] = {"Code du pays manquant", "Nom du pays manquant"};
+   const int nombreChamps = sizeof(indicesRequis) / sizeof(indicesRequis[0]);
+
+   int nbTokens = split_line(ligne, "\t", tokens, MAX_TOKENS);
+   if (!validerChamps(tokens, nbTokens, indicesRequis, messagesErreur, nombreChamps)) {
+      return 0; // Ligne invalide
+   }
+
+   // Copier le code du pays
+   copierChaine(pays->code, tokens[CHAMP_CODE_PAYS_PAYS], LONG_CODE_PAYS);
+
+   // Copier le nom du pays
+   copierChaine(pays->nom, tokens[CHAMP_NOM_PAYS_PAYS], LONG_NOM_PAYS);
+
+   return 1; // Ligne traitée avec succès
+}
+
 
 int split_line(char *ligne, const char *delim, char *tokens[], int max_tokens) {
     int i = 0;
@@ -156,34 +187,32 @@ void copierChaine(char *dest, const char *src, size_t taille_dest) {
     strncpy(dest, src, taille_dest - 1);
     dest[taille_dest - 1] = '\0';
 }
-
-int lirePays(struct Pays *pays, int *nbPays) {
-    FILE *fichierPays = ouvrirFichier("countryInfo.txt", "r");
-    char ligne[4096];
-
-    while (fgets(ligne, sizeof(ligne), fichierPays) != NULL && *nbPays < MAX_PAYS) {
-        if (ligne[0] != '#' && ligne[0] != '\n') {
-            char *tokens[MAX_TOKENS];
-            int nbTokens = split_line(ligne, "\t", tokens, MAX_TOKENS);
-            if (nbTokens > 4) {
-                copierChaine(pays[*nbPays].code, tokens[0], LONG_CODE_PAYS);
-                copierChaine(pays[*nbPays].nom, tokens[4], LONG_NOM_PAYS);
-                (*nbPays)++;
-            }
-        }
-    }
-
-    fclose(fichierPays);
-    return EXIT_SUCCESS;
+int validerChamps(char *tokens[], int nbTokens, const int indicesRequis[], const char *messagesErreur[], int nombreChamps) {
+   for (int i = 0; i < nombreChamps; i++) {
+      int index = indicesRequis[i];
+      if (nbTokens <= index || tokens[index] == NULL) {
+         fprintf(stderr, "Ligne ignorée : %s\n", messagesErreur[i]);
+         return 0; // Indique que la validation a échoué
+      }
+   }
+   return 1; // Validation réussie
 }
 
-int trouverPaysParCode(const struct Pays *pays, int nbPays, const char *codePays) {
-    for (int i = 0; i < nbPays; i++) {
-        if (strcmp(pays[i].code, codePays) == 0) {
-            return i;  // Pays trouvé, retourner l'indice
-        }
-    }
-    return -1;  // Pays non trouvé
+
+int lirePays(struct Pays *pays, int *nbPays) {
+   FILE *fichierPays = ouvrirFichier("countryInfo.txt", "r");
+   char ligne[4096];
+
+   while (fgets(ligne, sizeof(ligne), fichierPays) != NULL && *nbPays < MAX_PAYS) {
+      if (ligne[0] != '#' && ligne[0] != '\n') {
+         if (traiterLignePays(ligne, &pays[*nbPays])) {
+            (*nbPays)++;
+         }
+      }
+   }
+
+   fclose(fichierPays);
+   return EXIT_SUCCESS;
 }
 
 int lireVilles(struct Ville *villes, int *nbVilles, struct Pays *pays, int nbPays) {
