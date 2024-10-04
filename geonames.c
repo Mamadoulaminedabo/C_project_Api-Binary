@@ -33,6 +33,13 @@ struct Ville {
 
 const struct Ville VILLE_BIDON = {"??", -1, {"??", "??"}};
 
+// Prototypes des fonctions
+long convertirEnEntier(const char *str);
+FILE* ouvrirFichier(const char *nomFichier, const char *mode);
+int lirePays(struct Pays *pays, int *nbPays);
+int lireVilles(struct Ville *villes, int *nbVilles, struct Pays *pays, int nbPays);
+void afficherVilles(struct Ville *villes, int nombreVillesAAfficher);
+
 
 
   // Ajout de la fonction convertirEnEntier
