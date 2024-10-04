@@ -3,7 +3,7 @@ setup() {
     load './bats/bats-assert/load'
 }
 
-@test "fichier vide" {
+@test "entrée vide" {
     run bash -c "echo '' | ./mystery"   # Exécute le programme avec une entrée vide
     assert_success                      # Vérifie que le programme s'est terminé avec succès (code de sortie 0)
     assert_output ''                    # Vérifie que la sortie est une chaîne vide
@@ -51,5 +51,17 @@ Ligne2'   # Vérifie que les espaces en début et fin de chaque ligne sont suppr
     assert_success
     assert_output 'Ligne1
 Ligne2'   # Vérifie que les espaces en début et fin de chaque ligne sont supprimés
+}
+
+@test "entrée avec tabulations en début et fin" {
+    run bash -c "echo -e '\t\tTestMystery\t\t' | ./mystery"  # Entrée avec tabulations en début et fin
+    assert_success
+    assert_output 'TestMystery'
+}
+
+@test "entrée avec seulement des tabulations" {
+    run bash -c "echo -e '\t\t\t' | ./mystery"  # Entrée avec seulement des tabulations
+    assert_success
+    assert_output ''
 }
 
