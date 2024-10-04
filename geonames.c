@@ -73,12 +73,29 @@ int main(int argc, char *argv[]) {
         return EXIT_FAILURE;
     }
 
-    long nombreVilles = convertirEnEntier(argv[1]);
-
-    if (nombreVilles < 1 || nombreVilles > 5000) {
-        printf("Nombre de villes invalide\n");
+    int nombreVillesAAfficher;
+    if (validerNombreVilles(argv[1], &nombreVillesAAfficher) != EXIT_SUCCESS) {
         return EXIT_FAILURE;
     }
+
+    struct Pays pays[MAX_PAYS];
+    struct Ville villes[MAX_VILLES];
+    int nbPays = 0, nbVilles = 0;
+    if (lirePays(pays, &nbPays) != EXIT_SUCCESS) {
+        fprintf(stderr, "Erreur lors de la lecture des pays.\n");
+        return EXIT_FAILURE;
+    }
+    if (lireVilles(villes, &nbVilles, pays, nbPays) != EXIT_SUCCESS) {
+        fprintf(stderr, "Erreur lors de la lecture des villes.\n");
+        return EXIT_FAILURE;
+    }
+
+    quicksort(villes, 0, nbVilles - 1);
+    if (nombreVillesAAfficher > nbVilles) {
+        nombreVillesAAfficher = nbVilles;
+    }
+
+    afficherVilles(villes, nombreVillesAAfficher);
 
     return EXIT_SUCCESS;
 }
