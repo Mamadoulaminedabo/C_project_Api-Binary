@@ -56,6 +56,14 @@ long convertirEnEntier(const char *str) {
     return val;
 }
 
+FILE* ouvrirFichier(const char *nomFichier, const char *mode) {
+    FILE *f = fopen(nomFichier, mode);
+    if (f == NULL) {
+        fprintf(stderr, "Erreur lors de l'ouverture du fichier %s\n", nomFichier);
+        exit(EXIT_FAILURE);
+    }
+    return f;
+}
 
 int main(int argc, char *argv[]) {
     if (argc != 2) {
