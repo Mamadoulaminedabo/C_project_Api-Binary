@@ -140,16 +140,6 @@ FILE* ouvrirFichier(const char *nomFichier, const char *mode) {
     return f;
 }
 
-int split_line(char *ligne, const char *delim, char *tokens[], int max_tokens) {
-   int i = 0;
-   char *ptr = ligne;
-
-   while (i < max_tokens - 1 && (tokens[i] = strsep(&ptr, delim)) != NULL) {
-      i++;
-   }
-   tokens[i] = NULL; // Terminer le tableau de tokens par NULL
-   return i;
-}
 
 int traiterLignePays(char *ligne, struct Pays *pays) {
    char *tokens[MAX_TOKENS];
