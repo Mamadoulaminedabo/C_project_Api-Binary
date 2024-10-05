@@ -86,6 +86,7 @@ int chargerDonnees(struct Pays *pays, int *nbPays, struct Ville *villes, int *nb
 int split_line(char *ligne, const char *delim, char *tokens[], int max_tokens);
 int partition(struct Ville *villes, int left, int right);
 long convertirEnEntier(const char *str);
+char *my_strsep(char **stringp, const char *delim); // Prototype de my_strsep
 void afficherVilles(struct Ville *villes, int nombreVillesAAfficher);
 void quicksort(struct Ville *villes, int bas, int haut);
 void copierChaine(char *dest, const char *src, size_t taille_dest);
@@ -130,6 +131,35 @@ int main(int argc, char *argv[]) {
    afficherVilles(villes, nombreVillesAAfficher);
 
    return EXIT_SUCCESS;
+}
+
+/**
+ * @brief Réplique du comportement de la fonction strsep().
+ *
+ * Cette fonction extrait le prochain token de la chaîne pointée par *stringp,
+ * en utilisant les caractères de la chaîne delim comme délimiteurs.
+ * Elle modifie *stringp pour pointer après le délimiteur.
+ *
+ * @param stringp Double pointeur vers la chaîne source.
+ * @param delim Chaîne contenant les caractères délimiteurs.
+ * @return Pointeur vers le token extrait, ou NULL si la fin de la chaîne est atteinte.
+ */
+char *my_strsep(char **stringp, const char *delim) {
+    if (stringp == NULL || delim == NULL || *stringp == NULL) {
+        return NULL;
+    }
+
+    char *start = *stringp;
+    char *end = start + strcspn(start, delim);
+
+    if (*end != '\0') {
+        *end = '\0';
+        *stringp = end + 1;
+    } else {
+        *stringp = NULL;
+    }
+
+    return start;
 }
 
 /**
