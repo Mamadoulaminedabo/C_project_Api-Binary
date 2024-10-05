@@ -1,50 +1,48 @@
-
-bats=bats/bats-core/bin/bats
-CC=gcc
-OPTIONS= -std=c99 -DNDEBUG -Wall
+# Variables
+# ---------
+bats = bats/bats-core/bin/bats
+CC = gcc
+OPTIONS = -std=c99 -DNDEBUG -Wall -Wextra -Werror
 
 # URLs des fichiers à télécharger
 ZIP_URL1 = https://download.geonames.org/export/dump/cities15000.zip
-ZIP_URL2 = https://download.geonames.org/export/dump/countryInfo.txt
+FILE_URL2 = https://download.geonames.org/export/dump/countryInfo.txt
 
 # Noms des fichiers téléchargés
 ZIP_FILE1 = cities15000.zip
-ZIP_FILE2 = countryInfo.txt
+FILE1 = cities15000.txt
+FILE2 = countryInfo.txt
 
 # Répertoire de base pour les téléchargements
 BASE_DIR = .
 
-# Cible par défaut qui déclenche toutes les étapes
-all: clean $(ZIP_FILE1) $(ZIP_FILE2) extract1 extract2
+# Programmes à construire
+PROGS = nbinaire mystery geonames motzkin
 
-# Télécharge le premier fichier ZIP
+# Cible par défaut
+# ----------------
+all: download build test clean
+
+# Téléchargement et extraction
+# ----------------------------
+download: $(FILE1) $(FILE2)
+
 $(ZIP_FILE1):
-	curl -o $(ZIP_FILE1) $(ZIP_URL1)
+	@echo "Téléchargement de $(ZIP_FILE1)..."
+	curl -s -o $(ZIP_FILE1) $(ZIP_URL1)
 
-# Télécharge le deuxième fichier
-$(ZIP_FILE2):
-	curl -o $(ZIP_FILE2) $(ZIP_URL2)
+$(FILE2):
+	@echo "Téléchargement de $(FILE2)..."
+	curl -s -o $(FILE2) $(FILE_URL2)
 
-# Extrait le contenu du premier fichier ZIP
-extract1: $(ZIP_FILE1)
+$(FILE1): $(ZIP_FILE1)
+	@echo "Extraction de $(ZIP_FILE1)..."
 	unzip -o $(ZIP_FILE1) -d $(BASE_DIR)
-	rm -f $(ZIP_FILE1)
+	@rm -f $(ZIP_FILE1)
 
-extract2: $(ZIP_FILE2)
-
-# Nettoie les anciens fichiers téléchargés et extraits
-clean:
-	@if [ -f $(ZIP_FILE1) ]; then rm -f $(ZIP_FILE1); fi
-	@if [ -f $(ZIP_FILE2) ]; then rm -f $(ZIP_FILE2); fi
-	@if [ -f $(BASE_DIR)/cities15000.txt ]; then rm -f $(BASE_DIR)/cities15000.txt; fi
-	@if [ -f $(BASE_DIR)/countryInfo.txt ]; then rm -f $(BASE_DIR)/countryInfo.txt; fi
-
-.PHONY: all clean extract1 extract2
-
-# Build
-# -----
-
-build : nbinaire mystery geonames motzkin
+# Compilation
+# -----------
+build: $(PROGS)
 
 nbinaire: nbinaire.c
 	$(CC) $(OPTIONS) -o $@ $<
@@ -55,23 +53,41 @@ mystery: mystery.c
 geonames: geonames.c
 	$(CC) $(OPTIONS) -o $@ $<
 
-motzkin: motzkin.c
-	$(CC) $(OPTIONS) -o $@ $<
+# motzkin: motzkin.c
+# 	$(CC) $(OPTIONS) -o $@ $<
 
-# Test
-# ----
-
+# Tests
+# -----
 test: test-nbinaire test-mystery test-geonames
 
 test-nbinaire: nbinaire nbinaire.bats
+	@echo "Exécution des tests pour nbinaire..."
 	$(bats) nbinaire.bats
 
 test-mystery: mystery mystery.bats
+	@echo "Exécution des tests pour mystery..."
 	$(bats) mystery.bats
 
-test-geonames: geonames geonames.bats
+test-geonames: geonames geonames.bats $(FILE1) $(FILE2)
+	@echo "Exécution des tests pour geonames..."
 	$(bats) geonames.bats
-	
-	
-# Documentation
-# ----
+
+# Si vous avez des tests pour motzkin, décommentez les lignes suivantes et assurez-vous d'avoir motzkin.bats
+# test-motzkin: motzkin motzkin.bats
+#	@echo "Exécution des tests pour motzkin..."
+#	$(bats) motzkin.bats
+
+# Nettoyage
+# ---------
+clean:
+	@echo "Suppression des fichiers compilés et téléchargés..."
+	rm -f $(PROGS)
+	rm -f $(FILE1) $(FILE2)
+	rm -f $(ZIP_FILE1)
+	# Supprimez d'autres fichiers ou répertoires si nécessaire
+
+# Phony Targets
+# -------------
+.PHONY: all download build test clean test-nbinaire test-mystery test-geonames
+# Si vous avez motzkin.bats, ajoutez aussi :
+# .PHONY: test-motzkin
