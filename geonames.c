@@ -68,9 +68,9 @@
 #define MAX_VILLES 30000 // accord
 #define MAX_PAYS 350
 #define MAX_TOKENS 20
-#define FORMAT_TITRE "%6s   %-20.20s %-20.20s %12s\n"
-#define FORMAT_COLONNES "%6d   %-20.20s %-20.20s %12u\n"
-#define ERROR_MESSAGE "nombre d'arguments invalide\n\
+#define FORMAT_TITRE "%-6s   %-20.20s %-20.20s %12s\n"
+#define FORMAT_COLONNES "%4d     %-20.20s %-20.20s %12u\n"
+#define ERROR_MESSAGE "nombre arguments invalide\n\
 Usage: %s <NUMBER OF CITIES>\n\n\
 Display a table of the n most populous cities on stdout.\n\
 The number of cities must not exceed 5000.\n\n\
@@ -562,8 +562,7 @@ int partition(struct Ville *villes, int left, int right) {
  */
 void afficherVilles(struct Ville *villes, int nombreVillesAAfficher) {
    printf(FORMAT_TITRE, "Rang", "Nom", "Pays", "Population");
-   printf("------   -------------------- -------------------- ------------\n");
-
+    printf("----     ---                  ----                   ----------\n");
    for (int i = 0; i < nombreVillesAAfficher; i++) {
       printf(FORMAT_COLONNES, i + 1, villes[i].nom, villes[i].pays.nom, villes[i].population);
    }
