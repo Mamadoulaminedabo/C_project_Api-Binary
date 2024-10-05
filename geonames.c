@@ -298,10 +298,10 @@ int partition(struct Ville *villes, int left, int right) {
 
 
 void afficherVilles(struct Ville *villes, int nombreVillesAAfficher) {
-    printf(FORMAT_TITRE, "Rang", "Nom", "Pays", "Population");
-    printf("------   -------------------- -------------------- ------------\n");
+   printf(FORMAT_TITRE, "Rang", "Nom", "Pays", "Population");
+   printf("------   -------------------- -------------------- ------------\n");
 
-    for (int i = 0; i < nombreVillesAAfficher; i++) {
-        printf(FORMAT_COLONNES, i + 1, villes[i].nom, villes[i].pays.nom, villes[i].population);
-    }
+   for (int i = 0; i < nombreVillesAAfficher; i++) {
+      printf(FORMAT_COLONNES, i + 1, villes[i].nom, villes[i].pays.nom, villes[i].population);
+   }
 }
