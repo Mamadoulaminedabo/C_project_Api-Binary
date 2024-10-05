@@ -70,7 +70,7 @@
 #define MAX_TOKENS 20
 #define FORMAT_TITRE "%6s   %-20.20s %-20.20s %12s\n"
 #define FORMAT_COLONNES "%6d   %-20.20s %-20.20s %12u\n"
-#define ERROR_MESSAGE "Nombre d'arguments invalide\n\
+#define ERROR_MESSAGE "nombre d'arguments invalide\n\
 Usage: %s <NUMBER OF CITIES>\n\n\
 Display a table of the n most populous cities on stdout.\n\
 The number of cities must not exceed 5000.\n\n\
@@ -233,7 +233,7 @@ int validerNombreVilles(char *arg, int *nombreVilles) {
    long valeurEntree = convertirEnEntier(arg);
 
    if (valeurEntree < 1 || valeurEntree > 5000) {
-      printf("Nombre de villes invalide\n");
+      printf("nombre de ville invalide\n");
       return EXIT_FAILURE;
    }
 
