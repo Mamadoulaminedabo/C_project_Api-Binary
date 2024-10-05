@@ -27,7 +27,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <errno.h>
 
 #define LONG_NOM_PAYS 100
 #define LONG_CODE_PAYS 3 // accord
@@ -330,16 +329,15 @@ int validerChamps(char *tokens[], int nbTokens, const int indicesRequis[], const
  * @return long L'entier converti.
  */
 long convertirEnEntier(const char *str) {
-   char *endptr;
-   errno = 0;
-   long val = strtol(str, &endptr, 10);
+    char *endptr;
+    long val = strtol(str, &endptr, 10);
 
-   if (errno != 0 || *endptr != '\0') {
-      printf("Type d'argument invalide\n");
-      exit(EXIT_FAILURE);
-   }
+    if (*endptr != '\0') {
+        printf("type argument invalide\n");
+        exit(EXIT_FAILURE);
+    }
 
-   return val;
+    return val;
 }
 
 /**
