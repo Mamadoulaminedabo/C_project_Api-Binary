@@ -58,7 +58,7 @@ geonames: geonames.c
 
 # Tests
 # -----
-test: test-nbinaire test-mystery test-geonames
+test: test-nbinaire test-mystery test-geonames clean
 
 test-nbinaire: nbinaire nbinaire.bats
 	@echo "Exécution des tests pour nbinaire..."
