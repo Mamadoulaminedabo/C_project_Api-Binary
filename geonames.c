@@ -6,6 +6,40 @@
  * trie les villes en fonction de leur population, et affiche un tableau des villes
  * les plus peuplées selon le nombre spécifié en argument.
  * 
+ * ## Compilation :
+ * 
+ * ```bash
+ * gcc -Wall -Wextra -Werror -o geonames geonames.c
+ * ```
+ * 
+ * ## Exécution :
+ * ```bash
+ * make
+ * ```
+ * 
+ * ```bash
+ * ./geonames <NUMBER OF CITIES>
+ * ```
+ * 
+ * **Exemples :**
+ * 
+ * Afficher les 10 villes les plus peuplées :
+ * 
+ * ```bash
+ * ./geonames 10
+ * ```
+ * 
+ * Afficher les 50 villes les plus peuplées :
+ * 
+ * ```bash
+ * ./geonames 50
+ * ```
+ * 
+ * ## Notes :
+ * 
+ * - La commande make doit etre executer pour lancer le telechargement des fichiers`countryInfo.txt` et `cities15000.txt`.
+ * - Le nombre de villes doit être un entier entre 1 et 5000.
+ * 
  * Les principales fonctionnalités incluent :
  * - Lecture des données des pays depuis le fichier "countryInfo.txt".
  * - Lecture des données des villes depuis le fichier "cities15000.txt".
