@@ -2,7 +2,7 @@
 .*
 !.gitignore
 !.env
-
+!Makefile
 # Ignorer tous les exécutables générés sans extension (par exemple, compilés avec GCC)
 nbinaire
 mystery
