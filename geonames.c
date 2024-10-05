@@ -269,14 +269,14 @@ FILE* ouvrirFichier(const char *nomFichier, const char *mode) {
  * @return int Le nombre de tokens extraits de la ligne.
  */
 int split_line(char *ligne, const char *delim, char *tokens[], int max_tokens) {
-   int i = 0;
-   char *ptr = ligne;
+    int i = 0;
+    char *ptr = ligne;
 
-   while (i < max_tokens - 1 && (tokens[i] = strsep(&ptr, delim)) != NULL) {
-      i++;
-   }
-   tokens[i] = NULL; // Terminer le tableau de tokens par NULL
-   return i;
+    while (i < max_tokens - 1 && ptr != NULL) {
+        tokens[i++] = my_strsep(&ptr, delim);
+    }
+    tokens[i] = NULL; // Terminer le tableau de tokens par NULL
+    return i;
 }
 
 /**
