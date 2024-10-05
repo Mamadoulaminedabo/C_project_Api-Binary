@@ -104,6 +104,7 @@ int validerNombreVilles(char *arg, int *nombreVilles) {
    return EXIT_SUCCESS;
 }
 
+
 int chargerDonnees(struct Pays *pays, int *nbPays, struct Ville *villes, int *nbVilles) {
    if (lirePays(pays, nbPays) != EXIT_SUCCESS) {
       fprintf(stderr, "Erreur lors de la lecture des pays.\n");
@@ -116,30 +117,68 @@ int chargerDonnees(struct Pays *pays, int *nbPays, struct Ville *villes, int *nb
    return EXIT_SUCCESS;
 }
 
-
-  // Ajout de la fonction convertirEnEntier
-long convertirEnEntier(const char *str) {
-    char *endptr;
-    errno = 0;
-    long val = strtol(str, &endptr, 10);
-
-    if (errno != 0 || *endptr != '\0') {
-        printf("Type d'argument invalide\n");
-        exit(EXIT_FAILURE);
-    }
-
-    return val;
-}
-
 FILE* ouvrirFichier(const char *nomFichier, const char *mode) {
-    FILE *f = fopen(nomFichier, mode);
-    if (f == NULL) {
-        fprintf(stderr, "Erreur lors de l'ouverture du fichier %s\n", nomFichier);
-        exit(EXIT_FAILURE);
-    }
-    return f;
+   FILE *f = fopen(nomFichier, mode);
+   if (f == NULL) {
+      fprintf(stderr, "Erreur lors de l'ouverture du fichier %s\n", nomFichier);
+      exit(EXIT_FAILURE);
+   }
+   return f;
 }
 
+
+int split_line(char *ligne, const char *delim, char *tokens[], int max_tokens) {
+   int i = 0;
+   char *ptr = ligne;
+
+   while (i < max_tokens - 1 && (tokens[i] = strsep(&ptr, delim)) != NULL) {
+      i++;
+   }
+   tokens[i] = NULL; // Terminer le tableau de tokens par NULL
+   return i;
+}
+
+
+void copierChaine(char *dest, const char *src, size_t taille_dest) {
+   strncpy(dest, src, taille_dest - 1);
+   dest[taille_dest - 1] = '\0';
+}
+
+
+int validerChamps(char *tokens[], int nbTokens, const int indicesRequis[], const char *messagesErreur[], int nombreChamps) {
+   for (int i = 0; i < nombreChamps; i++) {
+      int index = indicesRequis[i];
+      if (nbTokens <= index || tokens[index] == NULL) {
+         fprintf(stderr, "Ligne ignorée : %s\n", messagesErreur[i]);
+         return 0; // Indique que la validation a échoué
+      }
+   }
+   return 1; // Validation réussie
+}
+
+
+long convertirEnEntier(const char *str) {
+   char *endptr;
+   errno = 0;
+   long val = strtol(str, &endptr, 10);
+
+   if (errno != 0 || *endptr != '\0') {
+      printf("Type d'argument invalide\n");
+      exit(EXIT_FAILURE);
+   }
+
+   return val;
+}
+
+
+int trouverPaysParCode(const struct Pays *pays, int nbPays, const char *codePays) {
+   for (int i = 0; i < nbPays; i++) {
+      if (strcmp(pays[i].code, codePays) == 0) {
+         return i;  // Pays trouvé, retourner l'indice
+      }
+   }
+   return -1;  // Pays non trouvé
+}
 
 int traiterLignePays(char *ligne, struct Pays *pays) {
    char *tokens[MAX_TOKENS];
@@ -162,43 +201,6 @@ int traiterLignePays(char *ligne, struct Pays *pays) {
 }
 
 
-int split_line(char *ligne, const char *delim, char *tokens[], int max_tokens) {
-    int i = 0;
-    char *ptr = ligne;
-
-    while (i < max_tokens - 1 && (tokens[i] = strsep(&ptr, delim)) != NULL) {
-        i++;
-    }
-    tokens[i] = NULL; // Terminer le tableau de tokens par NULL
-    return i;
-}
-
-void copierChaine(char *dest, const char *src, size_t taille_dest) {
-    strncpy(dest, src, taille_dest - 1);
-    dest[taille_dest - 1] = '\0';
-}
-
-int trouverPaysParCode(const struct Pays *pays, int nbPays, const char *codePays) {
-   for (int i = 0; i < nbPays; i++) {
-      if (strcmp(pays[i].code, codePays) == 0) {
-         return i;  // Pays trouvé, retourner l'indice
-      }
-   }
-   return -1;  // Pays non trouvé
-}
-
-int validerChamps(char *tokens[], int nbTokens, const int indicesRequis[], const char *messagesErreur[], int nombreChamps) {
-   for (int i = 0; i < nombreChamps; i++) {
-      int index = indicesRequis[i];
-      if (nbTokens <= index || tokens[index] == NULL) {
-         fprintf(stderr, "Ligne ignorée : %s\n", messagesErreur[i]);
-         return 0; // Indique que la validation a échoué
-      }
-   }
-   return 1; // Validation réussie
-}
-
-
 int lirePays(struct Pays *pays, int *nbPays) {
    FILE *fichierPays = ouvrirFichier("countryInfo.txt", "r");
    char ligne[4096];
@@ -214,6 +216,7 @@ int lirePays(struct Pays *pays, int *nbPays) {
    fclose(fichierPays);
    return EXIT_SUCCESS;
 }
+
 
 int traiterLigneVille(char *ligne, struct Ville *ville, struct Pays *pays, int nbPays) {
    char *tokens[MAX_TOKENS];
@@ -258,7 +261,6 @@ int lireVilles(struct Ville *villes, int *nbVilles, struct Pays *pays, int nbPay
    fclose(fichierVilles);
    return EXIT_SUCCESS;
 }
-
 
 void quicksort(struct Ville *villes, int left, int right) {
     if (left < right) {
