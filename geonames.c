@@ -107,7 +107,7 @@ struct Ville {
 const struct Ville VILLE_BIDON = {"??", -1, {"??", "??"}};
 
 // Prototypes des fonctions
-int validerNombreArguments(int argc, char *argv[], int *nombreVillesAAfficher);
+int validerNombreArguments(int argc, char *argv[]);
 int validerNombreVilles(char *arg, int *nombreVilles);
 int lirePays(struct Pays *pays, int *nbPays);
 int lireVilles(struct Ville *villes, int *nbVilles, struct Pays *pays, int nbPays);
@@ -144,7 +144,7 @@ int main(int argc, char *argv[]) {
 
    int nombreVillesAAfficher; // Déclaration de la variable
 
-   if (validerNombreArguments(argc, argv, &nombreVillesAAfficher) != EXIT_SUCCESS) {
+   if (validerNombreArguments(argc, argv) != EXIT_SUCCESS) {
       return EXIT_FAILURE;
    }
 
@@ -212,7 +212,7 @@ char *maStrSep(char **stringp, const char *delim) {
  * @return int EXIT_SUCCESS si le nombre d'arguments est valide, 
  *             sinon EXIT_FAILURE.
  */
-int validerNombreArguments(int argc, char *argv[], int *nombreVillesAAfficher) {
+int validerNombreArguments(int argc, char *argv[]) {
    if (argc != 2) {
       fprintf(stderr, ERROR_MESSAGE, argv[0]);
       return EXIT_FAILURE;
