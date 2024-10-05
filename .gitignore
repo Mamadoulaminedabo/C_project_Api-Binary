@@ -13,6 +13,7 @@ motzkin
 *.out
 *.exe
 *.elf
+*.txt
 
 # Fichiers objets générés par la compilation
 *.o

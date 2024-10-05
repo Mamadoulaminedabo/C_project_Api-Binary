@@ -1,5 +1,5 @@
 /**
- * @file int_to_binary.c
+ * @file nbinaire.c
  * @brief Conversion d'un nombre entier en représentation binaire.
  *
  * Ce programme prend un entier en entrée via la ligne de commande et le convertit
