@@ -83,10 +83,10 @@ int traiterLigneVille(char *ligne, struct Ville *ville, struct Pays *pays, int n
 int validerChamps(char *tokens[], int nbTokens, const int indicesRequis[], const char *messagesErreur[], int nombreChamps);
 int trouverPaysParCode(const struct Pays *pays, int nbPays, const char *codePays);
 int chargerDonnees(struct Pays *pays, int *nbPays, struct Ville *villes, int *nbVilles);
-int split_line(char *ligne, const char *delim, char *tokens[], int max_tokens);
+int decouperLigne(char *ligne, const char *delim, char *tokens[], int max_tokens);
 int partition(struct Ville *villes, int left, int right);
 long convertirEnEntier(const char *str);
-char *my_strsep(char **stringp, const char *delim); // Prototype de my_strsep
+char *maStrSep(char **stringp, const char *delim);
 void afficherVilles(struct Ville *villes, int nombreVillesAAfficher);
 void quicksort(struct Ville *villes, int bas, int haut);
 void copierChaine(char *dest, const char *src, size_t taille_dest);
@@ -144,7 +144,7 @@ int main(int argc, char *argv[]) {
  * @param delim Chaîne contenant les caractères délimiteurs.
  * @return Pointeur vers le token extrait, ou NULL si la fin de la chaîne est atteinte.
  */
-char *my_strsep(char **stringp, const char *delim) {
+char *maStrSep(char **stringp, const char *delim) {
     if (stringp == NULL || delim == NULL || *stringp == NULL) {
         return NULL;
     }
@@ -268,12 +268,12 @@ FILE* ouvrirFichier(const char *nomFichier, const char *mode) {
  * 
  * @return int Le nombre de tokens extraits de la ligne.
  */
-int split_line(char *ligne, const char *delim, char *tokens[], int max_tokens) {
+int decouperLigne(char *ligne, const char *delim, char *tokens[], int max_tokens) {
     int i = 0;
     char *ptr = ligne;
 
     while (i < max_tokens - 1 && ptr != NULL) {
-        tokens[i++] = my_strsep(&ptr, delim);
+        tokens[i++] = maStrSep(&ptr, delim);
     }
     tokens[i] = NULL; // Terminer le tableau de tokens par NULL
     return i;
@@ -376,8 +376,8 @@ int traiterLignePays(char *ligne, struct Pays *pays) {
    const char *messagesErreur[] = {"Code du pays manquant", "Nom du pays manquant"};
    const int nombreChamps = sizeof(indicesRequis) / sizeof(indicesRequis[0]);
 
-   int nbTokens = split_line(ligne, "\t", tokens, MAX_TOKENS);
-   if (!validerChamps(tokens, nbTokens, indicesRequis, messagesErreur, nombreChamps)) {
+  int nbTokens = decouperLigne(ligne, "\t", tokens, MAX_TOKENS);
+  if (!validerChamps(tokens, nbTokens, indicesRequis, messagesErreur, nombreChamps)) {
       return 0; // Ligne invalide
    }
 
@@ -428,7 +428,7 @@ int traiterLigneVille(char *ligne, struct Ville *ville, struct Pays *pays, int n
    const char *messagesErreur[] = {"Nom de la ville manquant", "Code du pays manquant", "Population manquante"};
    const int nombreChamps = sizeof(indicesRequis) / sizeof(indicesRequis[0]);
 
-   int nbTokens = split_line(ligne, "\t", tokens, MAX_TOKENS);
+   int nbTokens = decouperLigne(ligne, "\t", tokens, MAX_TOKENS);
    if (!validerChamps(tokens, nbTokens, indicesRequis, messagesErreur, nombreChamps)) {
       return 0; // Ligne invalide
    }
