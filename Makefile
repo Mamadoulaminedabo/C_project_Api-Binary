@@ -37,7 +37,7 @@ $(FILE2):
 
 $(FILE1): $(ZIP_FILE1)
 	@echo "Extraction de $(ZIP_FILE1)..."
-	unzip -o $(ZIP_FILE1) -d $(BASE_DIR)
+	tar -xzf $(ZIP_FILE1) -C $(BASE_DIR)
 	@rm -f $(ZIP_FILE1)
 
 # Compilation
