@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <errno.h>
 #include <string.h>
+#include <errno.h>
 
 #define LONG_NOM_PAYS 100
 #define LONG_CODE_PAYS 3 // accord
@@ -33,19 +33,19 @@ enum {
 };
 
 struct Pays {
-    char code[LONG_CODE_PAYS]; // Code du pays (2 lettres)
-    char nom[LONG_NOM_PAYS];   // Nom du pays (ASCII)
+   char code[LONG_CODE_PAYS]; // Code du pays (2 lettres)
+   char nom[LONG_NOM_PAYS];   // Nom du pays (ASCII)
 };
 
 const struct Pays PAYS_BIDON = {"??", "??"};
 
 struct Ville {
-    char nom[LONG_NOM_VILLE]; // Nom de la ville (ASCII)
-    unsigned int population;  // Population de la ville
-    struct Pays pays;         // Pays de la ville
+   char nom[LONG_NOM_VILLE]; // Nom de la ville (ASCII)
+   unsigned int population;  // Population de la ville
+   struct Pays pays;         // Pays de la ville
 };
 
-const struct Ville VILLE_BIDON = {"??", -1, {"??", "??"}};
+const struct Ville VILLE_BIDON = {"??", 0, {"??", "??"}};
 
 // Prototypes des fonctions
 int validerNombreArguments(int argc, char *argv[], int *nombreVillesAAfficher);
@@ -64,6 +64,8 @@ void afficherVilles(struct Ville *villes, int nombreVillesAAfficher);
 void quicksort(struct Ville *villes, int bas, int haut);
 void copierChaine(char *dest, const char *src, size_t taille_dest);
 FILE* ouvrirFichier(const char *nomFichier, const char *mode);
+
+
 
 int main(int argc, char *argv[]) {
 
@@ -91,6 +93,7 @@ int main(int argc, char *argv[]) {
    return EXIT_SUCCESS;
 }
 
+
 int validerNombreArguments(int argc, char *argv[], int *nombreVillesAAfficher) {
    if (argc != 2) {
       fprintf(stderr, ERROR_MESSAGE, argv[0]);
@@ -102,6 +105,7 @@ int validerNombreArguments(int argc, char *argv[], int *nombreVillesAAfficher) {
    }
    return EXIT_SUCCESS;
 }
+
 
 int validerNombreVilles(char *arg, int *nombreVilles) {
    long valeurEntree = convertirEnEntier(arg);
@@ -127,6 +131,7 @@ int chargerDonnees(struct Pays *pays, int *nbPays, struct Ville *villes, int *nb
    }
    return EXIT_SUCCESS;
 }
+
 
 FILE* ouvrirFichier(const char *nomFichier, const char *mode) {
    FILE *f = fopen(nomFichier, mode);
@@ -166,7 +171,6 @@ int validerChamps(char *tokens[], int nbTokens, const int indicesRequis[], const
    }
    return 1; // Validation réussie
 }
-
 
 long convertirEnEntier(const char *str) {
    char *endptr;
@@ -211,7 +215,6 @@ int traiterLignePays(char *ligne, struct Pays *pays) {
    return 1; // Ligne traitée avec succès
 }
 
-
 int lirePays(struct Pays *pays, int *nbPays) {
    FILE *fichierPays = ouvrirFichier("countryInfo.txt", "r");
    char ligne[4096];
@@ -227,7 +230,6 @@ int lirePays(struct Pays *pays, int *nbPays) {
    fclose(fichierPays);
    return EXIT_SUCCESS;
 }
-
 
 int traiterLigneVille(char *ligne, struct Ville *ville, struct Pays *pays, int nbPays) {
    char *tokens[MAX_TOKENS];
@@ -273,32 +275,34 @@ int lireVilles(struct Ville *villes, int *nbVilles, struct Pays *pays, int nbPay
    return EXIT_SUCCESS;
 }
 
+
 void quicksort(struct Ville *villes, int left, int right) {
-    if (left < right) {
-        int pivotIndex = partition(villes, left, right);
-        quicksort(villes, left, pivotIndex - 1);
-        quicksort(villes, pivotIndex + 1, right);
-    }
+   if (left < right) {
+      int pivotIndex = partition(villes, left, right);
+      quicksort(villes, left, pivotIndex - 1);
+      quicksort(villes, pivotIndex + 1, right);
+   }
 }
 
 int partition(struct Ville *villes, int left, int right) {
-    unsigned int pivotValue = villes[right].population;
-    int i = left - 1;
+   unsigned int pivotValue = villes[right].population;
+   int i = left - 1;
 
-    for (int j = left; j < right; j++) {
-        if (villes[j].population > pivotValue) {
-            i++;
-            struct Ville temp = villes[i];
-            villes[i] = villes[j];
-            villes[j] = temp;
-        }
-    }
-    struct Ville temp = villes[i + 1];
-    villes[i + 1] = villes[right];
-    villes[right] = temp;
-    return i + 1;
+   for (int j = left; j < right; j++) {
+      if (villes[j].population > pivotValue) { // Tri décroissant
+         i++;
+         // Échanger villes[i] et villes[j]
+         struct Ville temp = villes[i];
+         villes[i] = villes[j];
+         villes[j] = temp;
+      }
+   }
+   // Échanger villes[i+1] et villes[right]
+   struct Ville temp = villes[i + 1];
+   villes[i + 1] = villes[right];
+   villes[right] = temp;
+   return i + 1;
 }
-
 
 void afficherVilles(struct Ville *villes, int nombreVillesAAfficher) {
    printf(FORMAT_TITRE, "Rang", "Nom", "Pays", "Population");
