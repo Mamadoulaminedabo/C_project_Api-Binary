@@ -148,6 +148,11 @@ int main(int argc, char *argv[]) {
       return EXIT_FAILURE;
    }
 
+    // Validation et conversion du nombre de villes à afficher
+   if (validerNombreVilles(argv[1], &nombreVillesAAfficher) != EXIT_SUCCESS) {
+      return 2;
+   }
+
    // Lecture des pays
    struct Pays pays[MAX_PAYS];
    struct Ville villes[MAX_VILLES];
@@ -213,9 +218,6 @@ int validerNombreArguments(int argc, char *argv[], int *nombreVillesAAfficher) {
       return EXIT_FAILURE;
    }
    // Validation et conversion du nombre de villes à afficher
-   if (validerNombreVilles(argv[1], nombreVillesAAfficher) != EXIT_SUCCESS) {
-      return EXIT_FAILURE;
-   }
    return EXIT_SUCCESS;
 }
 
@@ -368,7 +370,7 @@ long convertirEnEntier(const char *str) {
 
     if (*endptr != '\0') {
         printf("type argument invalide\n");
-        exit(EXIT_FAILURE);
+        exit(3);
     }
 
     return val;
