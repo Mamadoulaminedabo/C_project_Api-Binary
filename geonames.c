@@ -48,11 +48,22 @@ struct Ville {
 const struct Ville VILLE_BIDON = {"??", -1, {"??", "??"}};
 
 // Prototypes des fonctions
-long convertirEnEntier(const char *str);
-FILE* ouvrirFichier(const char *nomFichier, const char *mode);
+int validerNombreArguments(int argc, char *argv[], int *nombreVillesAAfficher);
+int validerNombreVilles(char *arg, int *nombreVilles);
 int lirePays(struct Pays *pays, int *nbPays);
 int lireVilles(struct Ville *villes, int *nbVilles, struct Pays *pays, int nbPays);
+int traiterLignePays(char *ligne, struct Pays *pays);
+int traiterLigneVille(char *ligne, struct Ville *ville, struct Pays *pays, int nbPays);
+int validerChamps(char *tokens[], int nbTokens, const int indicesRequis[], const char *messagesErreur[], int nombreChamps);
+int trouverPaysParCode(const struct Pays *pays, int nbPays, const char *codePays);
+int chargerDonnees(struct Pays *pays, int *nbPays, struct Ville *villes, int *nbVilles);
+int split_line(char *ligne, const char *delim, char *tokens[], int max_tokens);
+int partition(struct Ville *villes, int left, int right);
+long convertirEnEntier(const char *str);
 void afficherVilles(struct Ville *villes, int nombreVillesAAfficher);
+void quicksort(struct Ville *villes, int bas, int haut);
+void copierChaine(char *dest, const char *src, size_t taille_dest);
+FILE* ouvrirFichier(const char *nomFichier, const char *mode);
 
 int main(int argc, char *argv[]) {
 
