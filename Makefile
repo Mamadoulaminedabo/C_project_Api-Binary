@@ -72,7 +72,6 @@ test-geonames: geonames geonames.bats $(FILE1) $(FILE2)
 	@echo "Exécution des tests pour geonames..."
 	$(bats) geonames.bats
 
-# Si vous avez des tests pour motzkin, décommentez les lignes suivantes et assurez-vous d'avoir motzkin.bats
 # test-motzkin: motzkin motzkin.bats
 #	@echo "Exécution des tests pour motzkin..."
 #	$(bats) motzkin.bats
@@ -89,5 +88,4 @@ clean:
 # Phony Targets
 # -------------
 .PHONY: all download build test clean test-nbinaire test-mystery test-geonames
-# Si vous avez motzkin.bats, ajoutez aussi :
 # .PHONY: test-motzkin
