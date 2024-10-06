@@ -20,7 +20,7 @@ BASE_DIR = .
 PROGS = nbinaire mystery geonames motzkin
 
 # Fichiers Markdown et HTML pour la documentation
-MD_FILES = README.md questions.md solution.md
+MD_FILES = README.md questions.md
 HTML_DIR = html
 HTML_FILES = $(patsubst %.md,$(HTML_DIR)/%.html,$(MD_FILES))
 PANDOC = pandoc
