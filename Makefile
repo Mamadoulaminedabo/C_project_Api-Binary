@@ -21,7 +21,8 @@ PROGS = nbinaire mystery geonames motzkin
 
 # Fichiers Markdown et HTML pour la documentation
 MD_FILES = README.md questions.md solution.md
-HTML_FILES = $(MD_FILES:.md=.html)
+HTML_DIR = html
+HTML_FILES = $(patsubst %.md,$(HTML_DIR)/%.html,$(MD_FILES))
 PANDOC = pandoc
 CSS = misc/github-pandoc.css
 
@@ -66,8 +67,11 @@ motzkin: motzkin.c
 # -----------------------------------
 html: $(HTML_FILES)
 
-%.html: %.md $(CSS)
+$(HTML_DIR)/%.html: %.md $(CSS) | $(HTML_DIR)
 	$(PANDOC) --standalone --css $(CSS) -o $@ $<
+
+$(HTML_DIR):
+	@mkdir -p $(HTML_DIR)
 
 # Tests
 # -----
@@ -96,7 +100,6 @@ clean:
 	rm -f $(PROGS)
 	rm -f $(FILE1) $(FILE2)
 	rm -f $(ZIP_FILE1)
-	rm -f $(HTML_FILES)
 	# Supprimez d'autres fichiers ou répertoires si nécessaire
 
 # Phony Targets
