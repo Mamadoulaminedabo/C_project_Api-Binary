@@ -51,7 +51,6 @@ int main(int argc, char *argv[]) {
         // Erreur déjà affichée
         return EXIT_FAILURE;
     }
-    // Générer le SVG (sera implémenté plus tard)
     genererSVG(&chemin);
 
     return EXIT_SUCCESS;
@@ -159,4 +158,51 @@ void calculerPositions(const struct cheminMotzkin *chemin, int positionsX[], int
 
         positionsY[i + 1] = (chemin->hauteur - hauteurActuelle) * ECHELLE;
     }
+}
+
+void imprimerEnTeteSVG(int largeurSVG, int hauteurSVG) {
+    printf("<?xml version=\"1.0\"?>\n");
+    printf("<svg width=\"%d\" height=\"%d\" viewBox=\"-8 -8 %d %d\" xmlns=\"http://www.w3.org/2000/svg\">\n",
+           largeurSVG + 16, hauteurSVG + 16, largeurSVG + 16, hauteurSVG + 16);
+}
+
+void dessinerFond(int largeurSVG, int hauteurSVG) {
+    printf("  <rect width=\"%d\" height=\"%d\" fill=\"white\"/>\n", largeurSVG, hauteurSVG);
+}
+
+
+void dessinerGrille(int largeurSVG, int hauteurSVG) {
+    printf("  <g id=\"grid\">\n");
+    for (int y = 0; y <= hauteurSVG; y += ECHELLE) {
+        printf("    <line x1=\"0\" y1=\"%d\" x2=\"%d\" y2=\"%d\" stroke=\"lightgray\" stroke-width=\"1\"/>\n",
+               y, largeurSVG, y);
+    }
+    for (int x = 0; x <= largeurSVG; x += ECHELLE) {
+        printf("    <line x1=\"%d\" y1=\"0\" x2=\"%d\" y2=\"%d\" stroke=\"lightgray\" stroke-width=\"1\"/>\n",
+               x, x, hauteurSVG);
+    }
+    printf("  </g>\n");
+}
+
+
+void dessinerChemin(const struct cheminMotzkin *chemin, int positionsX[], int positionsY[]) {
+    printf("  <g id=\"path\">\n");
+    for (unsigned int i = 0; i < chemin->largeur; i++) {
+        printf("    <line x1=\"%d\" y1=\"%d\" x2=\"%d\" y2=\"%d\" stroke=\"red\" stroke-width=\"3\"/>\n",
+               positionsX[i], positionsY[i], positionsX[i + 1], positionsY[i + 1]);
+    }
+    printf("  </g>\n");
+}
+
+void dessinerPoints(const struct cheminMotzkin *chemin, int positionsX[], int positionsY[]) {
+    printf("  <g id=\"points\">\n");
+    for (unsigned int i = 0; i <= chemin->largeur; i++) {
+        printf("    <circle cx=\"%d\" cy=\"%d\" r=\"%d\" fill=\"blue\"/>\n",
+               positionsX[i], positionsY[i], RAYON_POINT);
+    }
+    printf("  </g>\n");
+}
+
+void imprimerPiedSVG() {
+    printf("</svg>\n");
 }
