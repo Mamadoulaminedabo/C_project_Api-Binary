@@ -49,31 +49,64 @@ int main(int argc, char *argv[]) {
     return EXIT_SUCCESS;
 }
 
-int analyserEtapes(const char *entrée, struct cheminMotzkin *chemin) {
-       size_t longueur = strlen(entrée);
-    chemin->largeur = longueur;
-    chemin->hauteur = 0;
+int analyserEtapes(const char *entree, struct cheminMotzkin *chemin, const char *nomProgramme) {
+   size_t longueur = strlen(entree);
+    if (longueur > LARGEUR_MAXIMALE) {
+        fprintf(stderr, "error: the path cannot be wider than %d\n", LARGEUR_MAXIMALE);
+        fprintf(stderr, USAGE, nomProgramme, nomProgramme);
+        return -1;
+    }
+
+    unsigned int hauteurActuelle = 0;      // Hauteur actuelle du chemin
+    unsigned int hauteurMaximale = 0;      // Hauteur maximale atteinte
 
     for (size_t i = 0; i < longueur; i++) {
-        char c = entrée[i];
-        switch (c) {
-            case 'r':
-            case 'R':
-                chemin->étapes[i] = DROITE;
-                break;
-            case 'u':
-            case 'U':
-                chemin->étapes[i] = HAUT;
-                break;
-            case 'd':
-            case 'D':
-                chemin->étapes[i] = BAS;
-                break;
-            default:
-                fprintf(stderr, "error: unrecognized step '%c'\n", c);
-                afficherUsage("motzkin");
-                return -1;
+        enum etape etapeActuelle;
+        if (analyserUneEtape(entree[i], &hauteurActuelle, &hauteurMaximale, &etapeActuelle, nomProgramme) != 0) {
+            return -1; // Erreur déjà affichée
         }
+        chemin->etapes[i] = etapeActuelle;
+    }
+
+    if (hauteurActuelle != 0) {
+        fprintf(stderr, "error: the path cannot end above the horizontal axis\n");
+        fprintf(stderr, USAGE, nomProgramme, nomProgramme);
+        return -1;
+    }
+
+    chemin->largeur = longueur;
+    chemin->hauteur = hauteurMaximale;
+    return 0;
+}
+
+
+int analyserUneEtape(char c, unsigned int *hauteur, unsigned int *hauteurMax, enum etape *e, const char *nomProgramme) {
+    switch (c) {
+        case 'r':
+        case 'R':
+            *e = droite;
+            break;
+        case 'u':
+        case 'U':
+            *e = haut;
+            (*hauteur)++;
+            if (*hauteur > *hauteurMax)
+                *hauteurMax = *hauteur;
+            break;
+        case 'd':
+        case 'D':
+            if (*hauteur == 0) {
+                fprintf(stderr, "error: the path cannot go below the horizontal axis\n");
+                fprintf(stderr, USAGE, nomProgramme, nomProgramme);
+                return -1;
+            }
+            *e = bas;
+            (*hauteur)--;
+            break;
+        default:
+            fprintf(stderr, "error: unrecognized step '%c'\n", c);
+            fprintf(stderr, USAGE, nomProgramme, nomProgramme);
+            exit(EXIT_FAILURE);
     }
     return 0;
 }
