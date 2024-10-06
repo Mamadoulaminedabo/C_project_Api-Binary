@@ -626,3 +626,22 @@ Les programmes développés répondent aux spécifications du travail pratique e
 Tous les 4 tests Bats passent pour les quatre programmes, confirmant leur bon fonctionnement selon les spécifications.
 
 **Remarque :** Le code source complet n’a pas été inclus dans ce document afin de se concentrer sur les éléments demandés : compilation, exécution, formats d’entrées/sorties, cas d’erreur et exemples d’utilisation. Les fonctions clés ont été mentionnées pour illustrer la structure et la qualité du code.
+
+
+## Sources
+
+- [strtol - C Reference](https://devdocs.io/c/string/byte/strtol)
+- [memmove - C Reference](https://devdocs.io/c/string/byte/memmove)
+- [EXIT status - C Reference](https://en.cppreference.com/w/c/program/EXIT_status)
+- [isspace - Cctype Reference](https://koor.fr/C/cctype/isspace.wp)
+- [Reading from stdin with fgets - Stack Overflow](https://stackoverflow.com/questions/3919009/how-to-read-from-stdin-with-fgets)
+- [Increment a pointer address and pointer value - Stack Overflow](https://stackoverflow.com/questions/8208021/how-to-increment-a-pointer-address-and-pointers-value)
+- [What is size_t in C - Stack Overflow](https://stackoverflow.com/questions/2550774/what-is-size-t-in-c)
+- [Structures in C - Zeste de Savoir](https://zestedesavoir.com/tutoriels/755/le-langage-c-1/1043_aggregats-memoire-et-fichiers/4279_structures/)
+- [GeoNames Web Services](https://www.geonames.org/export/web-services.html)
+- [strcspn - Cplusplus Reference](https://cplusplus.com/reference/cstring/strcspn/)
+- [fopen - Cstdio Reference](https://koor.fr/C/cstdio/fopen.wp)
+- [strcmp - C Programming Library](https://www.programiz.com/c-programming/library-function/string.h/strcmp)
+- [Segmentation Fault - Stack Overflow](https://stackoverflow.com/questions/2346806/what-is-a-segmentation-fault)
+- [Bats Assert GitHub Repository](https://github.com/bats-core/bats-assert)
+- [Calling wget from make - Unix Stack Exchange](https://unix.stackexchange.com/questions/247445/calling-wget-from-make-based-on-a-pattern)
