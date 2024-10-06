@@ -46,6 +46,30 @@ void afficherUsage(const char *nomProgramme) {
 }
 
 int analyserEtapes(const char *entrée, struct cheminMotzkin *chemin) {
-    // Analyse des étapes
+       size_t longueur = strlen(entrée);
+    chemin->largeur = longueur;
+    chemin->hauteur = 0;
+
+    for (size_t i = 0; i < longueur; i++) {
+        char c = entrée[i];
+        switch (c) {
+            case 'r':
+            case 'R':
+                chemin->étapes[i] = DROITE;
+                break;
+            case 'u':
+            case 'U':
+                chemin->étapes[i] = HAUT;
+                break;
+            case 'd':
+            case 'D':
+                chemin->étapes[i] = BAS;
+                break;
+            default:
+                fprintf(stderr, "error: unrecognized step '%c'\n", c);
+                afficherUsage("motzkin");
+                return -1;
+        }
+    }
     return 0;
 }
