@@ -79,5 +79,28 @@ int analyserEtapes(const char *entrée, struct cheminMotzkin *chemin) {
 }
 
 void genererSVG(const struct cheminMotzkin *chemin) {
-    // Génération du SVG
-}
+    int xPositions[MAX_LARGEUR + 1];
+    int yPositions[MAX_LARGEUR + 1];
+    int hauteurActuelle = 0;
+
+    xPositions[0] = 0;
+    yPositions[0] = 0;
+
+    for (unsigned int i = 0; i < chemin->largeur; i++) {
+        xPositions[i + 1] = xPositions[i] + 1;
+
+        switch (chemin->étapes[i]) {
+            case DROITE:
+                yPositions[i + 1] = yPositions[i];
+                break;
+            case HAUT:
+                hauteurActuelle++;
+                yPositions[i + 1] = yPositions[i] + 1;
+                break;
+            case BAS:
+                hauteurActuelle--;
+                yPositions[i + 1] = yPositions[i] - 1;
+                break;
+        }
+    }
+    // Génération du SVG à partir des positions a faire apres
