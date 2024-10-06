@@ -28,8 +28,16 @@ struct cheminMotzkin {
     enum étape étapes[MAX_LARGEUR];
 };
 
-int analyserEtapes(const char *entrée, struct cheminMotzkin *chemin);
+int analyserEtapes(const char *entree, struct cheminMotzkin *chemin, const char *nomProgramme);
+int analyserUneEtape(char c, unsigned int *hauteur, unsigned int *hauteurMax, enum etape *e, const char *nomProgramme);
 void genererSVG(const struct cheminMotzkin *chemin);
+void calculerPositions(const struct cheminMotzkin *chemin, int positionsX[], int positionsY[]);
+void imprimerEnTeteSVG(int largeurSVG, int hauteurSVG);
+void dessinerFond(int largeurSVG, int hauteurSVG);
+void dessinerGrille(int largeurSVG, int hauteurSVG);
+void dessinerChemin(const struct cheminMotzkin *chemin, int positionsX[], int positionsY[]);
+void dessinerPoints(const struct cheminMotzkin *chemin, int positionsX[], int positionsY[]);
+void imprimerPiedSVG();
 
 
 int main(int argc, char *argv[]) {
@@ -112,39 +120,18 @@ int analyserUneEtape(char c, unsigned int *hauteur, unsigned int *hauteurMax, en
 }
 
 void genererSVG(const struct cheminMotzkin *chemin) {
-    int xPositions[MAX_LARGEUR + 1];
-    int yPositions[MAX_LARGEUR + 1];
-    int hauteurActuelle = 0;
+    int positionsX[LARGEUR_MAXIMALE + 1];
+    int positionsY[LARGEUR_MAXIMALE + 1];
 
-    xPositions[0] = 0;
-    yPositions[0] = 0;
+    calculerPositions(chemin, positionsX, positionsY);
 
-    for (unsigned int i = 0; i < chemin->largeur; i++) {
-        xPositions[i + 1] = xPositions[i] + 1;
+    int largeurSVG = chemin->largeur * ECHELLE;
+    int hauteurSVG = (chemin->hauteur + 1) * ECHELLE;
 
-        switch (chemin->étapes[i]) {
-            case DROITE:
-                yPositions[i + 1] = yPositions[i];
-                break;
-            case HAUT:
-                hauteurActuelle++;
-                yPositions[i + 1] = yPositions[i] + 1;
-                break;
-            case BAS:
-                hauteurActuelle--;
-                yPositions[i + 1] = yPositions[i] - 1;
-                break;
-        }
-    }
-printf("<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.1\">\n");
-    printf("<polyline points=\"");
-    for (unsigned int i = 0; i <= chemin->largeur; i++) {
-        printf("%d,%d ", xPositions[i], yPositions[i]);
-    }
-    printf("\" style=\"fill:none;stroke:red;stroke-width:2\"/>\n");
-    // Dessin des points
-    for (unsigned int i = 0; i <= chemin->largeur; i++) {
-        printf("<circle cx=\"%d\" cy=\"%d\" r=\"0.1\" fill=\"blue\"/>\n", xPositions[i], yPositions[i]);
-    }
-    printf("</svg>\n");
+    imprimerEnTeteSVG(largeurSVG, hauteurSVG);
+    dessinerFond(largeurSVG, hauteurSVG); // Ajout du fond blanc
+    dessinerGrille(largeurSVG, hauteurSVG);
+    dessinerChemin(chemin, positionsX, positionsY);
+    dessinerPoints(chemin, positionsX, positionsY);
+    imprimerPiedSVG();
 }
