@@ -72,9 +72,9 @@ test-geonames: geonames geonames.bats $(FILE1) $(FILE2)
 	@echo "Exécution des tests pour geonames..."
 	$(bats) geonames.bats
 
-# test-motzkin: motzkin motzkin.bats
-#	@echo "Exécution des tests pour motzkin..."
-#	$(bats) motzkin.bats
+test-motzkin: motzkin motzkin.bats
+	@echo "Exécution des tests pour motzkin..."
+	$(bats) motzkin.bats
 
 # Nettoyage
 # ---------
