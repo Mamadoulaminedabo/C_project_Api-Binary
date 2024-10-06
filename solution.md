@@ -78,7 +78,7 @@ c) Qualité du code
 
 Le code source est structuré avec des fonctions bien définies et documentées :
 
-> [!Fonctions]
+> [!NOTE]
 > int validerArguments(int argc, char *argv[]) : Valide les arguments passés en ligne de commande.
 > void convertirEntier(unsigned int entier) : Convertit l’entier en binaire et affiche le résultat.
 
