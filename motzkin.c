@@ -26,7 +26,7 @@
  *   En cas d'entrée invalide, le programme affiche un message d'erreur et l'usage.
  *
  * Auteur : Mamadou Lamine Dabo
- * Date : 2024-05-10
+ * Date : 2024-10-05
  */
 
 #include <stdio.h>
@@ -178,7 +178,7 @@ int analyserUneEtape(char c, unsigned int *hauteur, unsigned int *hauteurMax, en
         default:
             fprintf(stderr, "error: unrecognized step '%c'\n", c);
             fprintf(stderr, USAGE, nomProgramme, nomProgramme);
-            exit(EXIT_FAILURE);
+            return -1;
     }
     return 0;
 }
