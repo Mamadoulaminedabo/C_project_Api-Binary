@@ -109,5 +109,9 @@ printf("<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.1\">\n");
         printf("%d,%d ", xPositions[i], yPositions[i]);
     }
     printf("\" style=\"fill:none;stroke:red;stroke-width:2\"/>\n");
+    // Dessin des points
+    for (unsigned int i = 0; i <= chemin->largeur; i++) {
+        printf("<circle cx=\"%d\" cy=\"%d\" r=\"0.1\" fill=\"blue\"/>\n", xPositions[i], yPositions[i]);
+    }
     printf("</svg>\n");
 }
