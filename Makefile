@@ -54,11 +54,11 @@ geonames: geonames.c
 	$(CC) $(OPTIONS) -o $@ $<
 
 motzkin: motzkin.c
- 	$(CC) $(OPTIONS) -o $@ $<
+	$(CC) $(OPTIONS) -o $@ $<
 
 # Tests
 # -----
-test: test-nbinaire test-mystery test-geonames clean
+test: test-nbinaire test-mystery test-geonames test-motzkin clean
 
 test-nbinaire: nbinaire nbinaire.bats
 	@echo "Exécution des tests pour nbinaire..."
@@ -72,9 +72,9 @@ test-geonames: geonames geonames.bats $(FILE1) $(FILE2)
 	@echo "Exécution des tests pour geonames..."
 	$(bats) geonames.bats
 
-# test-motzkin: motzkin motzkin.bats
-#	@echo "Exécution des tests pour motzkin..."
-#	$(bats) motzkin.bats
+test-motzkin: motzkin motzkin.bats
+	@echo "Exécution des tests pour motzkin..."
+	$(bats) motzkin.bats
 
 # Nettoyage
 # ---------
