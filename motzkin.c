@@ -18,7 +18,11 @@ struct cheminMotzkin {
 int analyserEtapes(const char *entrée, struct cheminMotzkin *chemin);
 
 int main(int argc, char *argv[]) {
-    // ... (code précédent)
+    if (argc != 2) {
+        fprintf(stderr, "error: wrong number of arguments\n");
+        afficherUsage(argv[0]);
+        return EXIT_FAILURE;
+    }
     struct cheminMotzkin chemin;
     if (analyserÉtapes(argv[1], &chemin) != 0) {
         // Erreur déjà affichée
@@ -28,7 +32,20 @@ int main(int argc, char *argv[]) {
     return EXIT_SUCCESS;
 }
 
-int analyserÉtapes(const char *entrée, struct cheminMotzkin *chemin) {
+void afficherUsage(const char *nomProgramme) {
+    fprintf(stderr, "NAME\n");
+    fprintf(stderr, "    %s - draw a Motzkin path\n", nomProgramme);
+    fprintf(stderr, "\nSYNOPSIS\n");
+    fprintf(stderr, "    %s STEPS\n", nomProgramme);
+    fprintf(stderr, "\nDESCRIPTION\n");
+    fprintf(stderr, "    Draws the Motzkin path described by STEPS\n");
+    fprintf(stderr, "    The allowed steps are\n");
+    fprintf(stderr, "      r or R for a (1,0) step\n");
+    fprintf(stderr, "      u or U for a (1,1) step\n");
+    fprintf(stderr, "      d or D for a (1,-1) step\n");
+}
+
+int analyserEtapes(const char *entrée, struct cheminMotzkin *chemin) {
     // Analyse des étapes
     return 0;
 }
