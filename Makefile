@@ -19,6 +19,12 @@ BASE_DIR = .
 # Programmes à construire
 PROGS = nbinaire mystery geonames motzkin
 
+# Fichiers Markdown et HTML pour la documentation
+MD_FILES = README.md questions.md solution.md
+HTML_FILES = $(MD_FILES:.md=.html)
+PANDOC = pandoc
+CSS = misc/github-pandoc.css
+
 # Cible par défaut
 # ----------------
 all: download build test clean
@@ -56,6 +62,13 @@ geonames: geonames.c
 motzkin: motzkin.c
 	$(CC) $(OPTIONS) -o $@ $<
 
+# Génération de la documentation HTML
+# -----------------------------------
+html: $(HTML_FILES)
+
+%.html: %.md $(CSS)
+	$(PANDOC) --standalone --css $(CSS) -o $@ $<
+
 # Tests
 # -----
 test: test-nbinaire test-mystery test-geonames test-motzkin clean
@@ -83,9 +96,9 @@ clean:
 	rm -f $(PROGS)
 	rm -f $(FILE1) $(FILE2)
 	rm -f $(ZIP_FILE1)
+	rm -f $(HTML_FILES)
 	# Supprimez d'autres fichiers ou répertoires si nécessaire
 
 # Phony Targets
 # -------------
-.PHONY: all download build test clean test-nbinaire test-mystery test-geonames
-# .PHONY: test-motzkin
+.PHONY: all download build test clean html test-nbinaire test-mystery test-geonames test-motzkin
