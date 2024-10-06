@@ -54,7 +54,7 @@ geonames: geonames.c
 	$(CC) $(OPTIONS) -o $@ $<
 
 motzkin: motzkin.c
- 	$(CC) $(OPTIONS) -o $@ $<
+	$(CC) $(OPTIONS) -o $@ $<
 
 # Tests
 # -----
