@@ -103,4 +103,11 @@ void genererSVG(const struct cheminMotzkin *chemin) {
                 break;
         }
     }
-    // Génération du SVG à partir des positions a faire apres
+printf("<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.1\">\n");
+    printf("<polyline points=\"");
+    for (unsigned int i = 0; i <= chemin->largeur; i++) {
+        printf("%d,%d ", xPositions[i], yPositions[i]);
+    }
+    printf("\" style=\"fill:none;stroke:red;stroke-width:2\"/>\n");
+    printf("</svg>\n");
+}
