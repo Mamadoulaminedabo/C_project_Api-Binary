@@ -3,7 +3,9 @@
 ## Identification
 
 Prénom : Mamadou Lamine
-Nom : Dabo
+
+Nom : DABO
+
 Code permanent : DABM02329909
 
 ## Vérifications et état du projet
@@ -76,10 +78,9 @@ c) Qualité du code
 
 Le code source est structuré avec des fonctions bien définies et documentées :
 
-```C
-int validerArguments(int argc, char *argv[])  #Valide les arguments passés en ligne de commande.
-void convertirEntier(unsigned int entier) #Convertit l’entier en binaire et affiche le résultat.
-```
+> [!Fonctions]
+> int validerArguments(int argc, char *argv[]) : Valide les arguments passés en ligne de commande.
+> void convertirEntier(unsigned int entier) : Convertit l’entier en binaire et affiche le résultat.
 
 Chaque fonction est accompagnée de commentaires détaillés (docstrings) décrivant les paramètres et les valeurs de retour.
 
