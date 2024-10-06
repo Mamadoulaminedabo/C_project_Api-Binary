@@ -16,6 +16,8 @@ struct cheminMotzkin {
 };
 
 int analyserEtapes(const char *entrée, struct cheminMotzkin *chemin);
+void générerSVG(const struct cheminMotzkin *chemin);
+
 
 int main(int argc, char *argv[]) {
     if (argc != 2) {
@@ -29,6 +31,8 @@ int main(int argc, char *argv[]) {
         return EXIT_FAILURE;
     }
     // Générer le SVG (sera implémenté plus tard)
+    générerSVG(&chemin);
+
     return EXIT_SUCCESS;
 }
 
@@ -72,4 +76,8 @@ int analyserEtapes(const char *entrée, struct cheminMotzkin *chemin) {
         }
     }
     return 0;
+}
+
+void générerSVG(const struct cheminMotzkin *chemin) {
+    // Génération du SVG
 }
