@@ -135,3 +135,28 @@ void genererSVG(const struct cheminMotzkin *chemin) {
     dessinerPoints(chemin, positionsX, positionsY);
     imprimerPiedSVG();
 }
+
+ 
+void calculerPositions(const struct cheminMotzkin *chemin, int positionsX[], int positionsY[]) {
+    int hauteurActuelle = 0; // Hauteur actuelle du chemin
+
+    positionsX[0] = 0;
+    positionsY[0] = (chemin->hauteur - hauteurActuelle) * ECHELLE;
+
+    for (unsigned int i = 0; i < chemin->largeur; i++) {
+        positionsX[i + 1] = positionsX[i] + ECHELLE;
+
+        switch (chemin->etapes[i]) {
+            case droite:
+                break;
+            case haut:
+                hauteurActuelle++;
+                break;
+            case bas:
+                hauteurActuelle--;
+                break;
+        }
+
+        positionsY[i + 1] = (chemin->hauteur - hauteurActuelle) * ECHELLE;
+    }
+}
