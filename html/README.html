@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>README</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="misc/github-pandoc.css" />
+</head>
+<body>
+<h1 id="travail-pratique-1">Travail pratique 1</h1>
+<p>Ce document décrit le travail pratique 1 du cours <a
+href="https://etudier.uqam.ca/cours?sigle=INF3135">INF3135 Construction
+et maintenance de logiciels</a> au trimestre d’automne 2024. Le cours
+est enseigné par Gnagnely Serge Dogny, enseignant au <a
+href="http://info.uqam.ca/">département d’informatique</a>, à l’<a
+href="https://uqam.ca/">Université du Québec à Montréal</a>.</p>
+<h2 id="description-du-travail">Description du travail</h2>
+<p>Vous devez répondre aux quatre questions contenues dans le fichier <a
+href="./questions.md"><code>questions.md</code></a>, en vous assurant de
+respecter tous les critères d’évaluation. Vos solutions seront divisées
+en deux composantes:</p>
+<ul>
+<li>Vous devez fournir un programme C pour chaque question. Si le
+programme ne compile pas pour une question donnée, la note de 0 sera
+attribuée à cette question.</li>
+<li>Vous devez également expliquer chacune de vos quatre réponses, en
+modifiant le fichier <a
+href="./solution.md"><code>solution.md</code></a>. Vous devez notamment
+y expliquer comment compiler et exécuter votre programme, préciser si
+votre programme a des limites ou est incomplet et fournir quelques
+exemples d’exécution. La qualité des réponses dans le fichier
+<code>solution.md</code> sera évaluée autant que les programmes C, il
+est donc important de soigner la rédaction et le format, ainsi que la
+qualité du français.</li>
+</ul>
+<h2 id="travail-à-faire">Travail à faire</h2>
+<p>Afin de compléter ce travail pratique, vous devez suivre les étapes
+suivantes:</p>
+<ol type="1">
+<li>Créez un clone (<em>fork</em>) du <a
+href="https://gitlab.info.uqam.ca/inf3135-sdo/a24-inf3135-tp1">dépôt du
+projet</a>.</li>
+<li>Votre dépôt devra se nommer <strong>exactement</strong>
+<code>a24-inf3135-tp1</code> et l’URL devra être
+<strong>exactement</strong>
+<code>https://gitlab.info.uqam.ca/utilisateur/a24-inf3135-tp1</code>, où
+<code>utilisateur</code> doit être remplacé par votre code MS de l’UQAM
+ou par votre nom d’utilisateur.</li>
+<li>La visibilité de votre projet devra être <strong>privé</strong> pour
+éviter le plagiat.</li>
+<li>Donnez accès à votre dépôt aux utilisateurs
+<code>@correcteurs</code> et <code>dogny_g</code> en mode
+<code>Maintainer</code>.</li>
+<li>Familiarisez-vous avec le contenu du dépôt, en étudiant chacun des
+fichiers.</li>
+<li>Commencez votre développement en versionnant fréquemment l’évolution
+de votre projet avec Git. La qualité de votre versionnement sera
+évaluée, il est donc important de bien décomposer votre travail en
+petites étapes, illustrées par des <em>commits</em> atomiques et ayant
+un message cohérent et d’utiliser des branches de fonctionnalités.
+Autrement dit, vous ne devez pas développer directement sur la branche
+principale (<code>Master</code>|<code>Main</code>)</li>
+<li>Complétez le fichier <code>solution.md</code> en respectant le
+format Markdown et en tenant compte des instructions données dans chaque
+question.</li>
+<li>Complétez les programmes <a
+href="./nbinaire.c"><code>nbinaire.c</code></a>, <a
+href="./mystery.c"><code>mystery.c</code></a>, <a
+href="./geonames.c"><code>geonames.c</code></a> et <a
+href="./motzkin.c"><code>motzkin.c</code></a></li>
+<li>Vous devez également installer les sous-modules Git permettant
+d’utiliser Bats. Pour cela, il suffit d’entrer la commande</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git submodule update <span class="at">--init</span></span></code></pre></div>
+<h3 id="makefile">Makefile</h3>
+<p>Un fichier Makefile est disponible dans le répertoire courant. Vous
+devez le modifer pour faciliter la compilation de chacun des 4
+programmes. Assurez-vous que la commande <code>make</code> produit les 4
+exécutables.</p>
+<p>En particulier :</p>
+<ul>
+<li>La commande <code>make test</code> exécute respectivement les tests
+Bats sur les exécutables <code>nbinaire</code>, <code>mystery</code>
+et<code>geonames</code>.</li>
+<li>Vous devez y ajouter une cible nommé <code>html</code> de sorte que
+la commande <code>make html</code> transforme les fichiers
+<code>README.md</code> et <code>questions.md</code> en une documentation
+HTML à l’aide du logiciel <a href="https://pandoc.org/">Pandoc</a> en
+utilisant le style CSS fourni dans le fichier <a
+href="misc/github-pandoc.css"><code>misc/github-pandoc.css</code></a></li>
+</ul>
+<h3 id="fichier-solution.md">Fichier <code>solution.md</code></h3>
+<p>Vous devez compléter le fichier <code>solution.md</code> livré dans
+le dépôt en suivant les instructions. Assurez-vous de préciser les
+éléments suivants:</p>
+<ul>
+<li>Comment compiler le programme;</li>
+<li>Comment l’exécuter;</li>
+<li>Quels sont les formats d’entrées et de sorties;</li>
+<li>Quels sont les cas d’erreur gérés.</li>
+<li>Quelques exemples d’utilisation de votre programme.</li>
+</ul>
+<p>Vous devez utiliser la syntaxe Markdown pour écrire une documentation
+claire et lisible. Avant la remise, assurez-vous que le rendu de votre
+document sur GitLab est celui auquel vous vous attendez.</p>
+<p>Évitez d’abuser du gras, de l’italique et du HTML brut dans le
+fichier <code>README.md</code>. Exploitez au maximum les listes à puces
+et formatez les noms de fichier et le code à l’aide des apostrophes
+inversés. Finalement, soignez la qualité de votre français, qui sera
+prise en considération dans le fichier <code>README.md</code>.</p>
+<h3 id="git">Git</h3>
+<p>Il est important de suivre l’évolution de votre projet à l’aide de
+Git. Vous devez cloner (à l’aide du bouton <em>fork</em>) le sujet du
+travail pratique et ajouter vos modifications à l’aide de
+<em>commits</em>. En particulier, il est possible que nous apportions
+des corrections ultérieures à l’énoncé que vous pourrez récupérer
+facilement si nous avons un historique <strong>commun</strong>.</p>
+<p>Les messages de <em>commit</em> doivent suivre la convention de Chris
+Beams décrite sur la page <a
+href="https://chris.beams.io/posts/git-commit/">How to write a Git
+commit message</a>. Ils doivent donc avoir un format très spécifique et
+refléter réellement les changements qui ont été apportés.</p>
+<p>Vous devez adaopter une approche de développement par branche.
+Autrement dit, ne travaillez pas directement sur votre branche
+principale. Tout ajout sur la branche principale doit faire l’objet
+d’une demande de fusion (<em>merge request</em>)</p>
+<p>Finalement, n’oubliez pas d’inclure un fichier
+<code>.gitignore</code> en fonction de votre environnement de
+développement: il est important de ne pas versionner de fichiers
+inutiles (les fichiers binaires, les fichiers de configuration de votre
+IDE, etc.). Évitez les fichiers <code>.gitignore</code> génériques qu’on
+peut trouver un peu partout sur Internet. Ne mettez que les motifs qui
+vous dérangent dans votre développement.</p>
+<h2 id="pénalités">Pénalités</h2>
+<p>Attention! Les critères suivants doivent obligatoirement être
+respectés, à défaut de quoi <strong>une pénalité de 50%</strong> sera
+appliquée à votre travail :</p>
+<ul>
+<li>Le nom de votre dépôt GitLab est exactement
+<code>a24-inf3135-tp1</code></li>
+<li>L’URL de votre dépôt GitLab est exactement (remplacer
+<code>utilisateur</code> par votre nom identifiant GitLab)
+<code>https://gitlab.info.uqam.ca/utilisateur/a24-inf3135-tp1</code></li>
+<li>Les utilisateurs <code>@correcteurs</code> et <code>dogny_g</code>
+ont accès au projet en mode <em>Maintainer</em></li>
+<li>Votre dépôt GitLab est un <em>fork</em> de <a
+href="https://gitlab.info.uqam.ca/inf3135-sdo/a24-inf3135-tp2">ce
+dépôt</a></li>
+<li>Votre dépôt GitLab est <strong>privé</strong></li>
+</ul>
+<p>Un aide-mémoire est présent dans le fichier <code>solution.md</code>
+pour que vous puissiez vérifier ces points avant la remise.</p>
+<h2 id="exigences-du-code-source">Exigences du code source</h2>
+<ul>
+<li>L’indentation doit être de 3 espaces. Aucune tabulation n’est
+permise dans l’indentation.</li>
+<li>Votre code doit être découpé en fonctions d’une longueur acceptable.
+Pas de fonctions de plus de 10 lignes.</li>
+<li>Chaque fonction doit être documentée avec un commentaire expliquant
+l’objectif de la fonction, les paramètres et la valeur de retour (si
+applicable). Le nom de la fonction doit être significatif.</li>
+<li>N’utilisez pas de variables globales (sauf errno).</li>
+<li>Les erreurs systèmes doivent être gérées correctement.</li>
+<li>Les identifiants de fonctions et variables doivent être en
+camelCase.</li>
+<li>Une attention particulière doit être apportée à la lisibilité du
+code source.</li>
+<li>Vous devrez utiliser bats comme cadres de test pour tester votre
+logiciel. La qualité et la pertinence des cas de tests seront
+évaluées.</li>
+<li>Vous devez adopter une approche de développement par branche et
+initier des “merge request” pour toutes vos fusions dans la branche
+principale</li>
+</ul>
+<h2 id="barème">Barème</h2>
+<ul>
+<li>Question 1 : 10 points</li>
+<li>Question 2 : 15 points</li>
+<li>Question 3 : 35 points</li>
+<li>Question 4 : 35 points</li>
+<li>Makefile : 5 points</li>
+</ul>
+<h2 id="remise">Remise</h2>
+<p>Le travail est automatiquement remis à la date de remise prévue. Vous
+n’avez rien de plus à faire. Assurez-vous d’avoir votre travail
+disponible sur votre branche <code>master|main</code> (qui sera
+considérée pour la correction) et d’ajouter les utilisateurs
+<code>@correcteurs</code> et <code>dogny_g</code> en mode
+<em>Maintainer</em>. Tous les commits après le <strong>6 octobre 2024 à
+23:59</strong> ne seront pas considérés pour la correction.</p>
+</body>
+</html>

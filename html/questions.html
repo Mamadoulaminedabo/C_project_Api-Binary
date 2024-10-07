@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>questions</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="misc/github-pandoc.css" />
+</head>
+<body>
+<h1 id="questions">Questions</h1>
+<h2 id="question-1-nombre-binaire-10-points">Question 1: Nombre binaire
+(10 points)</h2>
+<p>Un nombre décimal est un nombre de base 10 car il va de 0 à 9, il y a
+10 chiffres au total, entre 0 et 9. Toute combinaison de chiffres
+correspond à un nombre décimal tel que 23, 445, 132, 0, 2, etc.</p>
+<p>Le nombre binaire est un nombre de base 2, car 0 ou 1. Toute
+combinaison de 0 et 1 correspond à un nombre binaire tel que 1001, 101,
+11111, 101010, etc.</p>
+<p>Proposez un programme C dont l’exécutable est nommé
+<code>nbinaire</code>, qui prend comme unique argument un nombre entier
+<code>N</code>, où <code>0 &lt;= N &lt;= 1000</code> et qui affiche sur
+<code>stdout</code> le nombre binaire correspondant. Le programme
+retourne alors <code>0</code> pour indiquer qu’il s’est terminé
+correctement.</p>
+<p>Dans le cas où le nombre d’arguments fourni n’est pas correct, ou
+dans le cas où l’argument fourni n’est ni un nombre, ni un entier entre
+<code>0</code> et <code>1000</code>, la valeur <code>1</code> est
+retournée, puis un message d’erreur est affiché sur <code>stderr</code>
+expliquant le problème.</p>
+<p>Voici quelques exemples du comportement attendu en cas de succès:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ./nbinaire 0</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">0</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ./nbinaire 5</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">101</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ./nbinaire 20</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">10100</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> echo <span class="va">$?</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">0</span></span></code></pre></div>
+<p>Et en cas d’erreur:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ./nbinaire<span class="kw">;</span> <span class="bu">echo</span> <span class="va">$?</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">error:</span> Exactly one argument must be provided</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">1</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ./nbinaire ab<span class="kw">;</span> <span class="bu">echo</span> <span class="va">$?</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">error:</span> The argument must be an integer between 0 and 1000.</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">1</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ./nbinaire <span class="at">-1</span><span class="kw">;</span> <span class="bu">echo</span> <span class="va">$?</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="ex">error:</span> The argument must be an integer between 0 and 1000.</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="ex">1</span></span></code></pre></div>
+<p>Les éléments suivants seront évalués dans cette question.</p>
+<ol type="a">
+<li><p>(4 points) Le programme compile sans avertissement. Il s’exécute
+selon les contraintes décrites plus haut. L’affichage se fait sur le bon
+canal selon la situation (utilisation correcte ou erronées). Les bons
+codes d’erreur sont retournés.</p></li>
+<li><p>(2 point) Le code source du programme est soigné et lisible. Il
+est bien indenté, bien aéré, utilise des identifiants pertinents et est
+bien factorisé. Les fonctions sont documentées à l’aide de
+<em>docstrings</em> décrivant les paramètres d’entrée et les valeurs de
+retour.</p></li>
+<li><p>(2 points) Les <em>commits</em> faits pour résoudre cette
+question sont atomiques, avec des messages soignés et représentatifs des
+modifications apportées.</p></li>
+<li><p>(2 points) La description du fonctionnement du programme dans
+<code>solution.md</code> explique clairement comment compiler et
+exécuter le programme. Des exemples d’exécution sont fournis à l’appui
+autant pour les utilisations correctes que les utilisations
+erronées.</p></li>
+</ol>
+<h2 id="question-2-code-mystérieux-15-points">Question 2: Code
+mystérieux (15 points)</h2>
+<p>Considérez le fichier <a href="mystery.c"><code>mystery.c</code></a>,
+qui contient le code source d’un programme écrit en C. Supposons qu’on
+le compile en un exécutable nommé <code>mystery</code>.</p>
+<ol type="1">
+<li><p>Décrivez en une phrase ce que fait le programme
+<code>mystery</code>. Formulez votre réponse de façon précise.</p></li>
+<li><p>Complétez le fichier <a
+href="mystery.bats"><code>mystery.bats</code></a> avec des tests qui
+illustrent le fonctionnement du programme. Assurez-vous de couvrir une
+bonne diversité de scénarios (nombre d’arguments passés au programme,
+entrée ou non dans chacune des boucles <code>while</code> du programme,
+cas limites). Assurez-vous que la réponse en 1) est cohérente avec vos
+tests.</p></li>
+<li><p>Réécrivez (factorisez/refactorisez) le programme afin qu’il soit
+plus robuste, plus facile à comprendre, en renommant les fonctions et
+les variables utilisées, en divisant la fonction <code>mystery</code> en
+plusieurs petites fonctions, en ajoutant des <em>docstrings</em> qui
+expliquent les paramètres des fonctions, etc. Assurez-vous que les tests
+réussissent encore, quitte à en ajouter au besoin. Attention! le
+comportement du programme doit demeurer exactement le même qu’avant la
+réécriture du code.</p></li>
+</ol>
+<p>Les éléments suivants seront évalués dans cette question.</p>
+<ol type="a">
+<li><p>(3 points) La description du comportement du programme est
+correcte, précise et complète.</p></li>
+<li><p>(7 points) Les tests proposés couvrent les principaux scénarios
+d’utilisation, autant correcte que erronée. Il y a peu de redondance
+entre les différents tests. Leur présentation est soignée.</p></li>
+<li><p>(3 points) La réécriture du programme respecte le comportement
+original. En particulier, il compile toujours sans erreur et sans
+avertissement. De plus, il est mieux structuré: avec une meilleure
+décomposition de la fonction principale, avec des identifiants mieux
+nommés. Le style du code est plus propre.</p></li>
+<li><p>(2 points) Les <em>commits</em> faits pour résoudre cette
+question sont atomiques, avec des messages soignés et représentatifs des
+modifications apportées.</p></li>
+</ol>
+<h2 id="question-3-geonames-35-points">Question 3: Geonames (35
+points)</h2>
+<p>Le projet <a href="http://www.geonames.org/">GeoNames</a> propose
+gratuitement des données géographiques sous la license <a
+href="http://creativecommons.org/licenses/by/3.0/">CreativeCommons</a>.
+Celles-ci peuvent être téléchargées en cliquant <a
+href="http://download.geonames.org/export/dump/">ici</a>. Elles sont
+utilisées dans de nombreuses applications et promeuvent par la même
+occasion la philosophie de <a
+href="https://fr.wikipedia.org/wiki/Open_data">l’Open data</a>, qui
+devient de plus en plus répandue.</p>
+<p>Votre travail consistera à utiliser certaines des données fournies
+pour afficher la liste des villes ayant la plus grande population sur
+notre planète (enfin, en supposant que la base de données est fidèle à
+la réalité). Plus précisément, vous devez créer un exécutable nommé
+<code>geonames</code> de telle sorte que si on entre par exemple la
+commande</p>
+<pre><code>./geonames 10</code></pre>
+<p>alors votre programme affiche un tableau des 10 villes les plus
+populeuses comme suit (notez que le résultat peut différer légèrement
+s’il y a des mises à jour de la base de données) :</p>
+<pre><code>   Rang   Nom                    Pays                   Population
+   ----   ---                    ----                   ----------
+      1   Shanghai               China                    22315474
+      2   Buenos Aires           Argentina                13076300
+      3   Mumbai                 India                    12691836
+      4   Mexico City            Mexico                   12294193
+      5   Beijing                China                    11716620
+      6   Karachi                Pakistan                 11624219
+      7   Istanbul               Turkey                   11174257
+      8   Tianjin                China                    11090314
+      9   Guangzhou              China                    11071424
+     10   Delhi                  India                    10927986</code></pre>
+<p>Évidemment, si on utilise un nombre <code>n</code> plutôt que 10,
+alors ce sont les <code>n</code> villes les plus populeuses qui sont
+affichées. Afin de simplifier le travail, nous supposerons que
+<code>n</code> n’est pas trop grand (au plus 5000).</p>
+<p>Il est également important que l’affichage soit bien présenté. Les
+colonnes devraient être alignées et il ne devrait pas y avoir de
+décalage dû à des colonnes trop longues. Par conséquent, Vous devez
+obligatoirement utiliser les constantes <code>FORMAT_TITRE</code> et
+<code>FORMAT_COLONNES</code> dans les options de format de la fonction
+<code>printf</code> pour reproduire le même affichage (nécéssaire pour
+les tests).</p>
+<p>Pour faciliter la correction, <code>stdin</code> sera redirigé vers
+un fichier avec le même contenu.</p>
+<pre><code>./geonames &lt; test.txt</code></pre>
+<h3 id="suggestions-et-indices">Suggestions et indices</h3>
+<p>Bien qu’il y ait plusieurs façons de réaliser ce travail, je vous
+suggère de vous concentrer sur les deux fichiers suivants :</p>
+<ul>
+<li><code>countryInfo.txt</code>, qui contient les informations
+principales sur les pays. Vous pouvez entre autres établir la
+correspondance entre les codes des pays et leur nom (<code>CA</code>
+pour <code>Canada</code>, <code>US</code> pour
+<code>United States</code>, etc.). <strong>Remarque</strong> : afin de
+minimiser les problèmes d’encodages, utiliser le nom ASCII du pays
+plutôt que son nom en UTF8.</li>
+<li><code>cities15000.txt</code>, qui dresse la liste des villes et lieu
+ayant au moins 15000 habitants. Ici aussi, il est préférable d’utiliser
+le nom ASCII.</li>
+</ul>
+<p><strong>Attention</strong> : vous ne pouvez pas supposer que les
+fichiers <code>countryInfo.txt</code> et <code>cities15000.txt</code>
+sont toujours les mêmes, mais seulement le contenu des colonnes !
+Autrement dit, vous devez charger dynamiquement le contenu de ces
+fichiers dans votre programme.</p>
+<p>Lorsque vous avez chargé en mémoire (dans un tableau) la totalité des
+villes et des pays, alors vous devriez trier les villes en ordre
+<strong>décroissant</strong> de leur population à l’aide de l’algorithme
+de <strong>tri rapide</strong>, que vous devez implémenter (si vous
+utilisez du code déjà existant, citez vos sources). Puis il ne vous
+reste plus qu’à afficher les <code>n</code> premières villes, où
+<code>n</code> est un argument passé en paramètre à votre fonction
+<code>main</code>.</p>
+<p>Je vous suggère les types suivants :</p>
+<pre><code>   struct Pays {
+       char nom[LONG_NOM_PAYS];   // Le nom ASCII
+       char code[LONG_CODE_PAYS]; // Le code de deux lettres
+   };
+   const struct Pays PAYS_BIDON = {&quot;??&quot;, &quot;??&quot;};
+   
+   struct Ville {
+       char nom[LONG_NOM_VILLE]; // Le nom ASCII
+       long population;          // La population
+       struct Pays pays;         // Le pays de la ville
+   };
+   const struct Ville VILLE_BIDON = {&quot;??&quot;, -1, {&quot;??&quot;, &quot;??&quot;}};</code></pre>
+<p>Les constantes <code>PAYS_BIDON</code> et <code>VILLE_BIDON</code>
+peuvent être utilisées pour représenter des pays et des villes non
+initialisées ou invalides. Vous êtes libre d’utiliser d’autres types de
+donnés si vous le souhaitez.</p>
+<p><strong>Remarque</strong> : comme l’allocation dynamique n’est pas
+vue dans les 5 premières semaines, toutes vos chaînes de caractères
+auront une longueur maximale fixe, précisée par une constante.</p>
+<h3 id="détails-additionnels-et-exigences">Détails additionnels et
+exigences</h3>
+<p>Lorsqu’un utilisateur entre la commande</p>
+<pre><code>   ./geonames &lt;nombre de villes&gt;</code></pre>
+<p>vous devez vous assurer que le paramètre passé est un entier entre 1
+et 5000. Si ce n’est pas le cas, un message d’erreur doit être affiché
+et un code d’erreur identifiant l’erreur doit être retourné par la
+fonction <code>main</code>.</p>
+<p>Les messages d’erreur à afficher sont les suivants :</p>
+<ul>
+<li><strong>“nombre arguments invalide”</strong> Si l’utilisateur oublie
+le paramètre ou en met en trop. Le manuel d’utilisation doit être
+affiché sur la sortie standard à la suite de ce message:</li>
+</ul>
+<pre class="text"><code>$ ./geonames
+nombre d&#39;arguments invalide
+Usage: ./geonames &lt;NUMBER OF CITIES&gt;
+
+Display a table of the n most populous cities on stdout. 
+The number of cities must not exceed 5000.
+
+If no argument is provided, the program prints this help and exit.
+
+Program parameters :
+
+  NUMBER OF CITIES        Number de cities to print (1..500)
+                           </code></pre>
+<ul>
+<li><p><strong>“nombre de ville invalide”</strong> si le nombre de ville
+est plus petit que 1 et plus grand que 5000 ;</p></li>
+<li><p><strong>“type argument invalide”</strong> si un caractère ou une
+chaîne de caractères alphanumérique est passé à la fonction
+main.</p></li>
+</ul>
+<p>Notez que ces messages d’erreur ne doivent comporter aucun
+<strong>accent</strong>, doivent être ecrits en minuscules et sans
+espace au début et à la fin : bref, ils doivent être orthographiés
+exactement comme décrit plus haut, car vos programmes seront vérifiés de
+façon automatique.</p>
+<p>Afin d’éviter des pénalités, il est important de respecter les
+contraintes suivantes :</p>
+<ul>
+<li><p>Vous devez utiliser un <strong>unique</strong> fichier source
+nommé <code>geonames.c</code>;</p></li>
+<li><p>Le nom de votre <strong>exécutable</strong> doit être
+<code>geonames</code>;</p></li>
+<li><p>Les <strong>prototypes</strong> de toutes les fonctions doivent
+être déclarés en en-tête avant d’être implémentés;</p></li>
+<li><p><strong>Aucune variable globale</strong> (à l’exception des
+constantes);</p></li>
+<li><p><strong>Aucune bibliothèque (librairie)</strong> autre que
+<code>stdio</code>, <code>string</code> et <code>stdlib</code> n’est
+permise;</p></li>
+<li><p>Il est interdit de <strong>copier intégralement</strong> des
+bouts de code provenant d’autres sources, même en mentionnant leur
+source (en revanche, vous pouvez vous <strong>inspirer</strong> d’autre
+code en citant sa provenance).</p></li>
+<li><p><strong>Aucune allocation dynamique</strong> n’est permise
+(fonctions <code>malloc</code>, <code>calloc</code> et
+<code>free</code>);</p></li>
+<li><p>Il est obligatoire de <strong>ne pas versionner avec Git</strong>
+les fichiers inutiles ou trop volumineux, tels que :</p>
+<ul>
+<li>les fichiers avec l’extension <code>.o</code>;</li>
+<li>le fichier exécutable <code>geonames</code>;</li>
+<li>les données provenant du projet <a
+href="http://www.geonames.org/">GeoNames</a>(autant les archives
+<code>.zip</code> que les données non compressées).</li>
+</ul></li>
+</ul>
+<p>Advenant le non-respect d’une ou plusieurs de ces contraintes, des
+pénalités <strong>pouvant aller jusqu’à l’attribution de la note
+0</strong> pourraient être appliquées.</p>
+<p>Les éléments suivants seront évalués dans cette question.</p>
+<ol type="a">
+<li><p>(3 points) La documentation du fonctionnement du programme
+(comment le compiler, comment l’exécuter, avec des exemples
+d’utilisation) est claire et complète.</p></li>
+<li><p>(25 points) Le programme compile sans erreur et sans
+avertissement. Il a le comportement attendu autant dans les cas
+d’utilisation correcte que lorsqu’il y a des erreurs.</p></li>
+<li><p>(5 points) Le style du programme est soigné. Le code est bien
+indenté et bien aéré, les identifiants sont bien choisis. La solution
+est bien divisée en petites fonctions, qui effectuent un traitement
+spécifique. Toutes les fonctions sont documentées avec une
+<em>docstring</em> expliquant les paramètres et les valeurs de retour.
+Le code contient peu ou pas de valeurs magiques.</p></li>
+<li><p>(2 points) Les <em>commits</em> faits pour résoudre cette
+question sont atomiques, avec des messages soignés et représentatifs des
+modifications apportées.</p></li>
+</ol>
+<h2
+id="question-4-dessiner-des-chemins-de-motzkin-en-svg-35-points">Question
+4: Dessiner des chemins de Motzkin en SVG (35 points)</h2>
+<p>En combinatoire, un <em>chemin de Motzkin</em> est un chemin de
+longueur <code>n</code> qu’on peut tracer sur une grille et qui respecte
+les contraintes suivantes:</p>
+<ul>
+<li>Seulement 3 déplacements sont permis: en direction <em>nord-est</em>
+<code>(1,1)</code>, en direction <em>est</em> <code>(1,0)</code> et en
+direction <em>sud-est</em> <code>(1,-1)</code>;</li>
+<li>Le chemin doit commencer au point <code>(0,0)</code>;</li>
+<li>Le chemin doit terminer au point <code>(n,0)</code>;</li>
+<li>Le chemin ne peut jamais passer sous le segment qui relie les points
+<code>(0,0)</code> et <code>(n,0)</code>.</li>
+</ul>
+<p>Par exemple, l’ensemble de tous les chemins de Motzkin de longueur
+<code>4</code> est illustré ci-bas (tiré de la <a
+href="https://en.wikipedia.org/wiki/Motzkin_number">page de Wikipedia
+sur les nombres de Motzkin</a>):</p>
+<figure>
+<img
+src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Motzkin4.svg/1280px-Motzkin4.svg.png"
+alt="Les 9 chemins de Motzkin de longueur 4" />
+<figcaption aria-hidden="true">Les 9 chemins de Motzkin de longueur
+4</figcaption>
+</figure>
+<p>Dans cette question, vous devez écrire un programme nommé
+<code>motzkin</code> qui prend en argument un mot de Motzkin et qui
+génère une image SVG du chemin de Motzkin correspondant. Plus
+spécifiquement, votre programme sera invoqué à l’aide de la syntaxe</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ./motzkin LETTRES</span></code></pre></div>
+<p>où <code>LETTRES</code> est une suite de lettres choisies parmi
+l’ensemble <code>{u,d,r}</code> et devra produire sur
+<code>stdout</code> un fichier SVG représentant le mot de Motzkin dont
+les déplacements sont interprétés comme suit:</p>
+<ul>
+<li><code>u</code> (<em>up</em>): déplacement en direction
+<em>nord-est</em>;</li>
+<li><code>d</code> (<em>down</em>): déplacement en direction
+<em>sud-est</em>;</li>
+<li><code>r</code> (<em>right</em>): déplacement en direction
+<em>est</em>.</li>
+</ul>
+<p>Par exemple, votre programme devrait produire un fichier similaire à
+<a href="urudd.svg"><code>urudd.svg</code></a> si vous entrez la
+commande suivante:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ./motzkin urudd <span class="op">&gt;</span> urudd.svg</span></code></pre></div>
+<figure>
+<img src="misc/urudd.svg" alt="Le chemin de Motzkin misc/urudd" />
+<figcaption aria-hidden="true">Le chemin de Motzkin
+<code>misc/urudd</code></figcaption>
+</figure>
+<p>Un deuxième exemple:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> ./motzkin uuuuddddrr <span class="op">&gt;</span> uuuuddddrr.svg</span></code></pre></div>
+<p>permet de produire l’image <a
+href="uuuuddddrr.svg"><code>uuuuddddrr.svg</code></a>.</p>
+<p>Par ailleurs, contrairement à la question 3, vous devez valider les
+cas erronés dans ce programme. Plus spécifiquement, les cas d’erreur
+suivants doivent être considérés:</p>
+<ul>
+<li>Si le programme n’a pas d’argument fourni, le programme doit
+afficher sur <code>stderr</code> le message
+<code>"error: wrong number of arguments"</code>, afficher le manuel
+d’utilisation et arrêter son exécution;</li>
+<li>Si le mot passé utilise une lettre invalide telle que <code>a</code>
+(différente de <code>u</code>, <code>d</code> et <code>r</code>), alors
+le programme doit afficher sur <code>stderr</code> le message “error:
+unrecognized step a”, afficher le manuel d’utilisation et arrêter son
+exécution;</li>
+<li>Si le mot de Motzkin est invalide (parce qu’il passe sous le segment
+<code>(0,0) -   (n,0)</code> ou parce qu’il ne termine pas en
+<code>(n,0)</code>), un message d’erreur en conséquence
+(<code>"error: the path cannot go below the horizontal axis"</code>,
+<code>"error: the path cannot end above the horizontal axis"</code>)
+doit être affiché, suivi du manuel d’utilisation, puis le programme doit
+arrêter son exécution.</li>
+<li>Finalement, si le chemin est trop long (largeur qui dépasse 40), il
+faut également arrêter l’exécution du programme en affichant l’erreur
+(<code>"error:   the path cannot be wider than 40"</code>) et le manuel
+d’utilisation.</li>
+</ul>
+<p>Vous pouvez utiliser le manuel d’utilisation suivant ou en écrire un
+plus complet si vous le souhaitez:</p>
+<pre><code>NAME
+    ./motzkin - draw a Motzkin path
+
+SYNOPSIS
+    ./motzkin STEPS
+
+DESCRIPTION
+    Draws the Motzkin path described by STEPS
+    The allowed steps are
+      r or R for a (1,0) step
+      u or U for a (1,1) step
+      d or D for a (1,-1) step</code></pre>
+<p>Les éléments suivants seront évalués dans cette question.</p>
+<ol type="a">
+<li><p>(2 points) La documentation du fonctionnement du programme
+(comment le compiler, comment l’exécuter, avec des exemples
+d’utilisation) est claire et complète.</p></li>
+<li><p>(25 points) Le programme compile sans erreur et sans
+avertissement. Il a le comportement attendu autant dans les cas
+d’utilisation correcte que lorsqu’il y a des erreurs.</p></li>
+<li><p>(5 points) Le style du programme est soigné. Le code est bien
+indenté et bien aéré, les identifiants sont bien choisis. La solution
+est bien divisée en petites fonctions, qui effectuent un traitement
+spécifique. Toutes les fonctions sont documentées avec une
+<em>docstring</em> expliquant les paramètres et les valeurs de retour.
+Le code contient peu ou pas de valeurs magiques.</p></li>
+<li><p>(3 points) Les <em>commits</em> faits pour résoudre cette
+question sont atomiques, avec des messages soignés et représentatifs des
+modifications apportées.</p></li>
+</ol>
+<p><strong>Suggestion</strong>. Bien que ce ne soit pas obligatoire, une
+solution possible repose sur les déclarations suivantes, que vous pouvez
+utiliser et modifier à votre guise:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">// The usage string</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#define USAGE </span><span class="st">&quot;NAME</span><span class="sc">\n</span><span class="op">\</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="st">    </span><span class="sc">%s</span><span class="st"> - draw a Motzkin path</span><span class="sc">\n</span><span class="op">\</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="sc">\n</span><span class="op">\</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="st">SYNOPSIS</span><span class="sc">\n</span><span class="op">\</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="st">    </span><span class="sc">%s</span><span class="st"> STEPS</span><span class="sc">\n</span><span class="op">\</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="sc">\n</span><span class="op">\</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="st">DESCRIPTION</span><span class="sc">\n</span><span class="op">\</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="st">    Draws the Motzkin path described by STEPS</span><span class="sc">\n</span><span class="op">\</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="st">    The allowed steps are</span><span class="sc">\n</span><span class="op">\</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="st">      r or R for a (1,0) step</span><span class="sc">\n</span><span class="op">\</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="st">      u or U for a (1,1) step</span><span class="sc">\n</span><span class="op">\</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="st">      d or D for a (1,-1) step</span><span class="sc">\n</span><span class="st">&quot;</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="co">// A Motzkin step</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="kw">enum</span> step <span class="op">{</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Moving right (east)</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>  RIGHT<span class="op">,</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Moving up (north-east)</span></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>  UP<span class="op">,</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Moving down (south-east)</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>  DOWN</span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a><span class="co">// A Motzkin path</span></span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> motzkin_path <span class="op">{</span></span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>  <span class="co">// The width of the Motzkin path</span></span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>  <span class="dt">unsigned</span> <span class="dt">int</span> width<span class="op">;</span></span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>  <span class="co">// The height of the Motzkin path</span></span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>  <span class="dt">unsigned</span> <span class="dt">int</span> height<span class="op">;</span></span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>  <span class="co">// The steps</span></span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>  <span class="kw">enum</span> step steps<span class="op">[</span>MAX_WIDTH<span class="op">];</span></span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span></code></pre></div>
+</body>
+</html>
